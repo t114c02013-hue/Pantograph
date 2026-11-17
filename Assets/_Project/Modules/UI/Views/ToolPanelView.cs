@@ -171,7 +171,7 @@ namespace PantographSim.UI
             Btn(btns, "合攏量爪", () => Ui.Send(SimIds.ToolCaliper, "close"), 130);
             Btn(btns, "ZERO", () => Ui.Send(SimIds.ToolCaliper, "zero"), 100);
             Btn(btns, "張開", () => Ui.Send(SimIds.ToolCaliper, "open"), 90);
-            Help(p, "滾輪開合量爪；點滑板上的藍色量測點會自動吸附讀數。讀數要自己抄到作業單。");
+            Help(p, "滾輪開合量爪；點滑板上亮黃光的量測點（只亮目前要量的那一點）會自動吸附讀數。讀數要自己抄到作業單。");
             var taken = Ui.Text(p, "", 21, Ui.Accent);
             refreshers.Add(s =>
             {

@@ -68,6 +68,8 @@ namespace PantographSim.Core
         public static UnityEngine.Transform HoldHand;
         /// <summary>VR：右手扳機按住中（工具的「按住施力／轉動／擦拭」用；桌面永遠是 false）。由 XR 模組每幀寫入。</summary>
         public static bool XrTriggerHeld;
+        /// <summary>terry 2026-11-17：VR 右握把按住中（套筒扳手套上螺栓後，握把＝轉；XrPlayer 寫）。</summary>
+        public static bool XrGripHeld;
         /// <summary>VR 右搖桿推的格數，工具當成滾輪讀（讀一次就歸零）。</summary>
         public static float InjectedScroll;
         public static float ConsumeScroll() { float v = InjectedScroll; InjectedScroll = 0f; return v; }

@@ -67,7 +67,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Empty
     hand: Left
@@ -160,7 +160,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: PanelOpen
     hand: Left
@@ -253,7 +253,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: ErrorOpen
     hand: Left
@@ -346,7 +346,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tutorial
     hand: Left
@@ -385,6 +385,99 @@ MonoBehaviour:
     functionId: WristPanel
     labelKey: "\u624B\u8155\u9762\u677F\uFF1A\u4E0A\u4E00\u6B65\uFF08\u6559\u5B78\u6A21\u5F0F\uFF09\u3001\u63D0\u793A\u958B\u95DC\u3001\u9762\u677F\u53EB\u56DE\u773C\u524D\u3001\u5DE5\u5177\u6578\u503C\u5099\u63F4\u9215"
     enabled: 1
+  - context: Carrying
+    hand: Right
+    control: RightTrigger
+    functionId: Use
+    labelKey: "\u9EDE\uFF0F\u4F7F\u7528\uFF1A\u7A7A\u624B\u9EDE\u96F6\u4EF6\uFF1D\u67E5\u770B\uFF1B\u6307\u8457\u9762\u677F\u6216\u5347\u964D
+      \u25B2\u25BC\uFF1D\u6309\u4E0B\uFF1B\u62FF\u8457\u5DE5\u5177\uFF1D\u4F7F\u7528\u5DE5\u5177"
+    enabled: 1
+  - context: Carrying
+    hand: Right
+    control: RightGrip
+    functionId: Grab
+    labelKey: "\u6293\uFF0F\u653E\u5DE5\u5177\u3001\u6ED1\u677F\u3001\u87BA\u6813"
+    enabled: 1
+  - context: Carrying
+    hand: Right
+    control: RightStick
+    functionId: None
+    labelKey: "\uFF08\u7121\uFF09"
+    enabled: 0
+  - context: Carrying
+    hand: Right
+    control: RightStickClick
+    functionId: ToolSecondary
+    labelKey: "\u7B2C\u4E8C\u529F\u80FD"
+    enabled: 0
+  - context: Carrying
+    hand: Right
+    control: A
+    functionId: ResetTool
+    labelKey: "\u7FFB\u9762\uFF08\u62FF\u8457\u65B0\u6ED1\u677F\u6642\uFF1B\u4E5F\u53EF\u4EE5\u628A\u53F3\u624B\u8155\u8F49\u534A\u5708\u518D\u8F49\u56DE\u4F86\uFF09"
+    enabled: 1
+  - context: Carrying
+    hand: Right
+    control: B
+    functionId: FocusTarget
+    labelKey: "\u5E36\u6211\u5230\u76EE\u6A19"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: LeftStick
+    functionId: TeleportTurn
+    labelKey: "\u5F80\u524D\u63A8\uFF1D\u50B3\u9001\uFF1B\u5DE6\u53F3\u64A5\uFF1D\u8F49
+      45\xB0"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: LeftStickClick
+    functionId: Crouch
+    labelKey: "\u8E72\u4F4E\u8996\u89D2\uFF08\u53EA\u5728\u8ECA\u9802\u6709\u6548\uFF09"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: LeftGrip
+    functionId: PanelGrab
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: LeftTrigger
+    functionId: ToolDetail
+    labelKey: "\u770B\u624B\u4E0A\u5DE5\u5177\u7684\u7528\u6CD5\uFF08\u518D\u6309\u4E00\u6B21\u95DC\uFF09"
+    enabled: 0
+  - context: Carrying
+    hand: Left
+    control: LeftPoke
+    functionId: ToolPoke
+    labelKey: "\u6309\u5DE5\u5177\u4E0A\u7684\u64A5\u687F\u3001\xB1 \u9215\u3001ZERO
+      \u9375"
+    enabled: 0
+  - context: Carrying
+    hand: Left
+    control: X
+    functionId: ToggleWorkOrder
+    labelKey: "\u958B\u95DC\u4F5C\u696D\u55AE"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: Y
+    functionId: ToggleHelp
+    labelKey: "\u8AAA\u660E"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: Menu
+    functionId: Menu
+    labelKey: "\u66AB\u505C\u9078\u55AE\uFF1A\u91CD\u505A\u672C\u6B65\u3001\u9762\u677F\u53EB\u56DE\u773C\u524D\u3001\u91CD\u8A2D\u9AD8\u5EA6\u3001\u771F\u5BE6\u9AD8\u5EA6\uFF0F\u62AC\u9AD8\u3001\u8E72\u4F4E\u8996\u89D2\u3001\u96E2\u958B"
+    enabled: 1
+  - context: Carrying
+    hand: Left
+    control: LeftWrist
+    functionId: WristPanel
+    labelKey: "\u624B\u8155\u9762\u677F\uFF1A\u4E0A\u4E00\u6B65\uFF08\u6559\u5B78\u6A21\u5F0F\uFF09\u3001\u63D0\u793A\u958B\u95DC\u3001\u9762\u677F\u53EB\u56DE\u773C\u524D\u3001\u5DE5\u5177\u6578\u503C\u5099\u63F4\u9215"
+    enabled: 1
   - context: Tool:tool.lockout_tag
     hand: Right
     control: RightTrigger
@@ -439,7 +532,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.lockout_tag
     hand: Left
@@ -532,7 +625,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.voltage_detector
     hand: Left
@@ -625,7 +718,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.grounding_rod
     hand: Left
@@ -718,7 +811,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.safety_harness
     hand: Left
@@ -811,7 +904,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.caliper
     hand: Left
@@ -854,14 +947,13 @@ MonoBehaviour:
     hand: Right
     control: RightTrigger
     functionId: Use
-    labelKey: "\u9EDE\uFF0F\u4F7F\u7528\uFF1A\u7A7A\u624B\u9EDE\u96F6\u4EF6\uFF1D\u67E5\u770B\uFF1B\u6307\u8457\u9762\u677F\u6216\u5347\u964D
-      \u25B2\u25BC\uFF1D\u6309\u4E0B\uFF1B\u62FF\u8457\u5DE5\u5177\uFF1D\u4F7F\u7528\u5DE5\u5177"
+    labelKey: "\u6307\u8457\u87BA\u6813\u6309\u4E00\u4E0B\uFF1D\u5957\u4E0A\u5957\u7B52\uFF08\u4E5F\u53EF\u9EDE\u5099\u54C1\u76E4\u3001\u7A7A\u5B54\u653E\u56DE\u87BA\u6813\uFF09"
     enabled: 1
   - context: Tool:tool.socket_wrench
     hand: Right
     control: RightGrip
     functionId: Grab
-    labelKey: "\u6293\uFF0F\u653E\u5DE5\u5177\u3001\u6ED1\u677F\u3001\u87BA\u6813"
+    labelKey: "\u5957\u4E0A\u5F8C\u6309\u4F4F\uFF1D\u8F49\uFF08\u65B9\u5411\u7167\u5DE5\u5177\u9762\u677F\u7684\u300C\u9B06\uFF0F\u9396\u300D\uFF09\uFF1B\u6307\u8457\u5DE5\u5177\u888B\uFF1D\u653E\u56DE"
     enabled: 1
   - context: Tool:tool.socket_wrench
     hand: Right
@@ -904,7 +996,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.socket_wrench
     hand: Left
@@ -997,7 +1089,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.torque_wrench
     hand: Left
@@ -1090,7 +1182,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.cleaning_cloth
     hand: Left
@@ -1183,7 +1275,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.marker
     hand: Left
@@ -1276,7 +1368,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.megger
     hand: Left
@@ -1369,7 +1461,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.torque_wrench_l
     hand: Left
@@ -1462,7 +1554,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.hold_down_strap
     hand: Left
@@ -1555,7 +1647,7 @@ MonoBehaviour:
     hand: Left
     control: LeftGrip
     functionId: PanelGrab
-    labelKey: "\u6293\u9762\u677F\u628A\u624B\u3001\u62FF\u653E\u5DE5\u5177\u888B\u7684\u5DE5\u5177"
+    labelKey: "\u6293\u9762\u677F\u628A\u624B\uFF0F\u5DE5\u5177\u888B\uFF08\u888B\u5B50\u4E0A\u7DE3\uFF09\uFF1B\u624B\u5728\u683C\u5B50\u524D\uFF1D\u62FF\u653E\u5DE5\u5177"
     enabled: 1
   - context: Tool:tool.grounding_lead
     hand: Left

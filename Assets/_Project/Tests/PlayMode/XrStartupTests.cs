@@ -696,16 +696,22 @@ namespace PantographSim.Tests
             Sim.State.Set("procedure.current", "STP_SI_01_ConfirmLowered");   // 升降面板在降弓那一步才顯示
             Sim.State.SetBool("training.running", true);
             for (int i = 0; i < 5; i++) yield return null;
-            var button = Object.FindObjectsOfType<UnityEngine.UI.Button>(true).First(b => b.GetComponentInChildren<UnityEngine.UI.Text>(true)?.text.Contains("下降（按住）") ?? false);
-            var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
-            Assert.IsTrue(button.gameObject.activeInHierarchy, "升降面板要顯示");
-            UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, data, UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
+            // terry 2026-11-17：VR 不再顯示浮空升降面板；▼ 是升降盒上的實體按鈕（LiftHoldButton），射線指著按住扳機＝降，放開就停
+            var panelButton = Object.FindObjectsOfType<UnityEngine.UI.Button>(true).First(b => b.GetComponentInChildren<UnityEngine.UI.Text>(true)?.text.Contains("下降（按住）") ?? false);
+            Assert.IsFalse(panelButton.gameObject.activeInHierarchy, "VR 不顯示舊的浮空升降面板");
+            var go = new GameObject("Btn_Down_Test");
+            var hold = go.AddComponent<PantographSim.Worksite.LiftHoldButton>(); hold.Configure("ip.lift_box.down", "降弓 ▼（按住）"); hold.SetCommand("Down");
+            for (int i = 0; i < 2; i++) yield return null;
+            Sim.State.Set("ui.hover_id", hold.Id);   // 射線指著 ▼
+            PointerState.XrTriggerHeld = true;
+            yield return null; yield return null;
             Assert.AreEqual("Down", Sim.State.Get(SimIds.LiftCmd), "按下就 Down");
             yield return new WaitForSecondsRealtime(1f);
             Assert.AreEqual("Down", Sim.State.Get(SimIds.LiftCmd), "按住 1 秒要持續 Down");
-            UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, data, UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
-            yield return null;
+            PointerState.XrTriggerHeld = false;
+            yield return null; yield return null;
             Assert.AreEqual("Stop", Sim.State.Get(SimIds.LiftCmd), "放開就停");
+            Object.Destroy(go);
         }
 
         /// <summary>terry 2026-11-05：選好模式後開場面板都要消失，包含任務卡背後的深色底板和把手；之後跳出來的對話框還是有底板。</summary>

@@ -28,9 +28,9 @@
       "stepId": "STP_SI_01_ConfirmLowered",
       "refSeconds": [45, 30],
       "subActions": [
-        { "text": "1/3 按住 ▼ 把弓頭降到綠框", "textDesktop": "按住 ▼ 把弓頭降到綠框", "hint": "射線指著 ▼ 按住扳機，弓頭降到綠框就完成。弓頭不降下來，會碰到架空線。", "target": "ip.pan_head.lower_check", "done": "part.pan_head.lower_distance_cm<=part.pan_head.lower_tolerance_cm", "why": "放開時距離要 ≤ 1 cm", "tool": "", "stand": "tp.platform.lift" },
+        { "text": "1/3 按住 ▼ 把弓頭降到綠框", "textDesktop": "按住 ▼ 把弓頭降到綠框", "hint": "射線指著升降盒上的 ▼ 鈕按住扳機，弓頭降到綠框就完成（放開就停）。弓頭不降下來，會碰到架空線。", "target": "ip.pan_head.lower_check", "done": "part.pan_head.lower_distance_cm<=part.pan_head.lower_tolerance_cm", "why": "放開時距離要 ≤ 1 cm", "tool": "", "stand": "tp.platform.lift" },
         { "text": "2/3 指著弓頭確認已降下", "textDesktop": "點弓頭，確認已降下", "hint": "用射線指著弓頭按扳機。要親眼看到弓頭降下，不能只看燈號。", "target": "part.pan_head", "done": "part.pan_head.inspected", "why": "親眼看，不只看燈", "tool": "", "stand": "tp.platform.lift" },
-        { "text": "3/3 指著弓位指示燈確認", "textDesktop": "點控制盤的弓位指示燈", "hint": "射線指著面板上的弓位指示燈按扳機。燈號和實物都對，才算真的降弓。", "target": "ip.cab.pan_indicator", "done": "ip.cab.pan_indicator.checked", "why": "目視和指示燈交叉確認", "tool": "", "stand": "tp.platform.lift" }
+        { "text": "3/3 指著弓位指示燈確認", "textDesktop": "點控制盤的弓位指示燈", "hint": "射線指著升降盒上方的弓位指示燈按扳機。燈號和實物都對，才算真的降弓。", "target": "ip.cab.pan_indicator", "done": "ip.cab.pan_indicator.checked", "why": "目視和指示燈交叉確認", "tool": "", "stand": "tp.platform.lift" }
       ],
       "title": "降弓並確認",
       "instruction": "用右側升降控制器按住「▼ 下降」，把弓頭的紅色檢測點降到綠框內（變成綠色）；再點弓頭親眼確認，最後點控制盤查看弓位指示燈。",
@@ -212,20 +212,20 @@
       "stepId": "STP_CSR_03_Measure_L",
       "refSeconds": [60, 35],
       "subActions": [
-        { "text": "量靠關節滑板的左端點", "textDesktop": "量靠關節滑板左側點", "hint": "射線指著靠關節滑板左端的藍色量測點按扳機，讀數自動帶入。三點都要量，看最小值。", "target": "ip.carbon_strip_L.measure_left", "done": "ip.carbon_strip_L.measure_left.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.inner" },
-        { "text": "量靠關節滑板的中點", "textDesktop": "量靠關節滑板中點", "hint": "射線指著中間的藍色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_mid", "done": "ip.carbon_strip_L.measure_mid.measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.inner" },
-        { "text": "量靠關節滑板的右端點", "textDesktop": "量靠關節滑板右側點", "hint": "射線指著右端的藍色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_right", "done": "ip.carbon_strip_L.measure_right.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.inner" },
+        { "text": "量靠關節滑板的左端點", "textDesktop": "量靠關節滑板左側點", "hint": "射線指著靠關節滑板左端的黃色量測點按扳機，讀數自動帶入。三點都要量，看最小值。", "target": "ip.carbon_strip_L.measure_left", "done": "ip.carbon_strip_L.measure_left.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.inner" },
+        { "text": "量靠關節滑板的中點", "textDesktop": "量靠關節滑板中點", "hint": "射線指著中間的黃色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_mid", "done": "ip.carbon_strip_L.measure_mid.measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.inner" },
+        { "text": "量靠關節滑板的右端點", "textDesktop": "量靠關節滑板右側點", "hint": "射線指著右端的黃色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_right", "done": "ip.carbon_strip_L.measure_right.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.inner" },
         { "text": "三點量完自動填入作業單", "textDesktop": "三個讀數填入作業單", "hint": "三點量完會自動填進作業單並送出，不用另外按。讀數會留著，交車時要核對。", "target": "env.work_order", "done": "workorder.reading.L.submitted", "why": "照卡尺讀數抄，誤差 ≤ 0.05", "tool": "", "stand": "tp.roof.inner" }
       ],
       "side": "L",
       "title": "量測靠關節滑板",
       "instruction": "用卡尺依序點靠關節滑板的左、中、右三個量測點，把卡尺上的讀數抄到作業單，按「送出這條的讀數」。",
-      "instructionXR": "用卡尺依序量靠關節滑板的左、中、右三個藍色量測點。讀數會自動填進作業單，三點量完自動送出。",
+      "instructionXR": "用卡尺依序量靠關節滑板的左、中、右三個黃色量測點。讀數會自動填進作業單，三點量完自動送出。",
       "toolHint": "游標卡尺",
       "targetHint": "靠關節滑板頂面三個量測點（左距端 15 cm、中點、右距端 15 cm）",
       "requiredToolId": "tool.caliper",
       "targetIds": ["ip.carbon_strip_{side}.measure_*", "env.work_order"],
-      "hints": { "text": "拿卡尺點滑板上三個藍色量測點，把卡尺讀數抄進作業單。",
+      "hints": { "text": "拿卡尺點滑板上三個黃色量測點，把卡尺讀數抄進作業單。",
                  "why": "滑板常常兩端磨得比較多，三點都量才找得到最薄處。",
                  "checklist": ["到工具袋拿起卡尺|tool.active=tool.caliper", "量左點|ip.carbon_strip_{side}.measure_left.measured", "量中點|ip.carbon_strip_{side}.measure_mid.measured", "量右點|ip.carbon_strip_{side}.measure_right.measured", "讀數填進作業單並送出|workorder.reading.{side}.submitted"],
                  "highlightIds": ["ip.carbon_strip_{side}.measure_*"] },
@@ -250,16 +250,16 @@
       "stepId": "STP_CSR_04_Measure_R",
       "refSeconds": [60, 35],
       "subActions": [
-        { "text": "量外側滑板的左端點", "textDesktop": "量外側滑板左側點", "hint": "射線指著外側滑板左端的藍色量測點按扳機，讀數自動帶入。兩條都要量，看最小值。", "target": "ip.carbon_strip_R.measure_left", "done": "ip.carbon_strip_R.measure_left.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.outer" },
-        { "text": "量外側滑板的中點", "textDesktop": "量外側滑板中點", "hint": "射線指著中間的藍色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_R.measure_mid", "done": "ip.carbon_strip_R.measure_mid.measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.outer" },
-        { "text": "量外側滑板的右端點", "textDesktop": "量外側滑板右側點", "hint": "射線指著右端的藍色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_R.measure_right", "done": "ip.carbon_strip_R.measure_right.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.outer" },
+        { "text": "量外側滑板的左端點", "textDesktop": "量外側滑板左側點", "hint": "射線指著外側滑板左端的黃色量測點按扳機，讀數自動帶入。兩條都要量，看最小值。", "target": "ip.carbon_strip_R.measure_left", "done": "ip.carbon_strip_R.measure_left.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.outer" },
+        { "text": "量外側滑板的中點", "textDesktop": "量外側滑板中點", "hint": "射線指著中間的黃色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_R.measure_mid", "done": "ip.carbon_strip_R.measure_mid.measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.outer" },
+        { "text": "量外側滑板的右端點", "textDesktop": "量外側滑板右側點", "hint": "射線指著右端的黃色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_R.measure_right", "done": "ip.carbon_strip_R.measure_right.measured", "why": "距端 15 cm", "tool": "tool.caliper", "stand": "tp.roof.outer" },
         { "text": "三點量完自動填入作業單", "textDesktop": "三個讀數填入作業單", "hint": "三點量完會自動填進作業單並送出，不用另外按。", "target": "env.work_order", "done": "workorder.reading.R.submitted", "why": "照卡尺讀數抄，誤差 ≤ 0.05", "tool": "", "stand": "tp.roof.outer" },
         { "text": "把游標卡尺收回工具袋", "textDesktop": "把卡尺放回工具袋", "hint": "右手把卡尺移回工具袋，放開握把就收回。用完就收，才不會留在車頂。", "target": "env.tool_rack.slot_5", "done": "tool.active=", "why": "用完就歸位，收尾清點才對得上", "tool": "", "stand": "tp.roof.inner" }
       ],
       "side": "R",
       "title": "量測外側滑板",
       "instruction": "用卡尺依序點外側滑板的左、中、右三個量測點，把讀數抄到作業單，按「送出這條的讀數」。",
-      "instructionXR": "用卡尺依序量外側滑板的左、中、右三個藍色量測點。讀數會自動填進作業單，三點量完自動送出。",
+      "instructionXR": "用卡尺依序量外側滑板的左、中、右三個黃色量測點。讀數會自動填進作業單，三點量完自動送出。",
       "toolHint": "游標卡尺",
       "targetHint": "外側滑板頂面三個量測點",
       "requiredToolId": "tool.caliper",
@@ -320,10 +320,10 @@
         { "text": "從工具袋拿出套筒扳手", "textDesktop": "到工具袋拿起套筒扳手", "hint": "任一手伸到工具袋按握把，扳手會拿在右手。先換套筒、切方向，再套螺栓。", "target": "env.tool_rack.slot_6", "done": "tool.active=tool.socket_wrench", "why": "工具袋", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "換上 13 mm 套筒", "textDesktop": "換上 13 mm 套筒", "hint": "把扳手頭碰到套筒盒的 13 mm 套筒座，停一下就換好。尺寸不對會滑牙傷螺栓。", "target": "", "done": "tool.socket_wrench.size=13", "why": "M8 螺栓用 13 mm", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "方向切到「鬆」", "textDesktop": "方向切到「鬆」", "hint": "看左手開工具面板，右手射線點「鬆」，或左手碰橘色撥桿。方向錯會越鎖越緊。", "target": "", "done": "tool.socket_wrench.dir=loosen", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 1 號螺栓鬆半圈", "textDesktop": "把 1 號螺栓鬆半圈", "hint": "射線點{側名}滑板 1 號螺栓，按住扳機約 2 秒轉半圈。四支先各鬆半圈才不歪。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 2 號螺栓鬆半圈", "textDesktop": "把 2 號螺栓鬆半圈", "hint": "射線指著 2 號螺栓按扳機套上，按住約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 3 號螺栓鬆半圈", "textDesktop": "把 3 號螺栓鬆半圈", "hint": "射線指著 3 號螺栓按扳機套上，按住約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 4 號螺栓鬆半圈", "textDesktop": "把 4 號螺栓鬆半圈", "hint": "射線指著 4 號螺栓按扳機套上，按住約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" }
+        { "text": "把 1 號螺栓鬆半圈", "textDesktop": "把 1 號螺栓鬆半圈", "hint": "射線指著{側名}滑板 1 號螺栓按扳機套上，再按住握把約 2 秒轉半圈。四支先各鬆半圈才不歪。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 2 號螺栓鬆半圈", "textDesktop": "把 2 號螺栓鬆半圈", "hint": "射線指著 2 號螺栓按扳機套上，再按住握把約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 3 號螺栓鬆半圈", "textDesktop": "把 3 號螺栓鬆半圈", "hint": "射線指著 3 號螺栓按扳機套上，再按住握把約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 4 號螺栓鬆半圈", "textDesktop": "把 4 號螺栓鬆半圈", "hint": "射線指著 4 號螺栓按扳機套上，再按住握把約 2 秒轉半圈。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.angle_deg>=150", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" }
       ],
       "title": "預鬆螺栓",
       "instruction": "套筒扳手選 13 mm、方向「鬆」，依 1→2→3→4 每支只轉半圈（約 180°）。",
@@ -353,13 +353,13 @@
       "stepId": "STP_CSR_07_RemoveBolts",
       "refSeconds": [70, 40],
       "subActions": [
-        { "text": "把 1 號螺栓轉到脫出", "textDesktop": "把 1 號螺栓轉到脫出", "hint": "射線指著 1 號螺栓按扳機套上，按住轉到螺栓脫出再放開。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 1 號螺栓轉到脫出", "textDesktop": "把 1 號螺栓轉到脫出", "hint": "射線指著 1 號螺栓按扳機套上，再按住握把轉到螺栓脫出就放開。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把 1 號螺栓收進螺栓袋", "textDesktop": "把 1 號螺栓收進螺栓袋", "hint": "螺栓脫出後，射線指著它再按一下扳機，就收進螺栓袋。分開收，裝回時才不會少。", "target": "env.bolt_tray_{side}", "done": "ip.carbon_strip_{side}.bolt_1.state=InTray", "why": "拆下的螺栓立刻收好", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 2 號螺栓轉到脫出", "textDesktop": "把 2 號螺栓轉到脫出", "hint": "射線指著 2 號螺栓按扳機套上，按住轉到螺栓脫出再放開。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 2 號螺栓轉到脫出", "textDesktop": "把 2 號螺栓轉到脫出", "hint": "射線指著 2 號螺栓按扳機套上，再按住握把轉到螺栓脫出就放開。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把 2 號螺栓收進螺栓袋", "textDesktop": "把 2 號螺栓收進螺栓袋", "hint": "螺栓脫出後，射線指著它再按一下扳機，就收進螺栓袋。", "target": "env.bolt_tray_{side}", "done": "ip.carbon_strip_{side}.bolt_2.state=InTray", "why": "拆下的螺栓立刻收好", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 3 號螺栓轉到脫出", "textDesktop": "把 3 號螺栓轉到脫出", "hint": "射線指著 3 號螺栓按扳機套上，按住轉到螺栓脫出再放開。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 3 號螺栓轉到脫出", "textDesktop": "把 3 號螺栓轉到脫出", "hint": "射線指著 3 號螺栓按扳機套上，再按住握把轉到螺栓脫出就放開。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把 3 號螺栓收進螺栓袋", "textDesktop": "把 3 號螺栓收進螺栓袋", "hint": "螺栓脫出後，射線指著它再按一下扳機，就收進螺栓袋。", "target": "env.bolt_tray_{side}", "done": "ip.carbon_strip_{side}.bolt_3.state=InTray", "why": "拆下的螺栓立刻收好", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 4 號螺栓轉到脫出", "textDesktop": "把 4 號螺栓轉到脫出", "hint": "射線指著 4 號螺栓按扳機套上，按住轉到螺栓脫出再放開。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 4 號螺栓轉到脫出", "textDesktop": "把 4 號螺栓轉到脫出", "hint": "射線指著 4 號螺栓按扳機套上，再按住握把轉到螺栓脫出就放開。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.angle_deg>=720", "why": "滾輪繼續轉約兩圈", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把 4 號螺栓收進螺栓袋", "textDesktop": "把 4 號螺栓收進螺栓袋", "hint": "螺栓脫出後，射線指著它再按一下扳機，就收進螺栓袋。", "target": "env.bolt_tray_{side}", "done": "ip.carbon_strip_{side}.bolt_4.state=InTray", "why": "拆下的螺栓立刻收好", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把套筒扳手收回工具袋", "textDesktop": "把套筒扳手放回工具袋", "hint": "右手把套筒扳手移回工具袋，放開握把就收回。", "target": "env.tool_rack.slot_6", "done": "tool.active=", "why": "用完就歸位，收尾清點才對得上", "tool": "", "stand": "tp.roof.{side}" }
       ],
@@ -442,7 +442,7 @@
         { "text": "看備品架上三條滑板的標籤", "textDesktop": "查看備品架三條標籤", "hint": "備品架在平台工作台上，三條只有一條型號對，三條都要看。型號不對的不能裝。", "target": "env.spare_shelf.slot_*", "done": "spare.{side}.viewed_count>=3", "why": "型號要 CS-1100-74A", "tool": "", "stand": "tp.platform.parts" },
         { "text": "翻面檢查有無裂紋", "textDesktop": "翻面檢查有無裂紋", "hint": "射線指著選定的滑板按扳機打開檢視面板，按「翻面」看背面。有裂紋裝上去會斷。", "target": "env.spare_shelf.slot_2", "done": "env.spare_shelf.slot_2.flipped", "why": "裂紋在背面", "tool": "", "stand": "tp.platform.parts" },
         { "text": "從工具袋拿出游標卡尺", "textDesktop": "到工具袋拿起游標卡尺", "hint": "任一手伸到工具袋按握把，卡尺會拿在右手。", "target": "env.tool_rack.slot_5", "done": "tool.active=tool.caliper", "why": "工具袋", "tool": "tool.caliper", "stand": "tp.roof.{side}" },
-        { "text": "量選定新滑板的中點", "textDesktop": "量選定新滑板的中點", "hint": "射線指著新滑板中點的藍色量測點按扳機。新品是 18.0 mm，不對就不能裝。", "target": "env.spare_shelf.slot_2", "done": "env.spare_shelf.slot_2.measured", "why": "要 18.0 ± 0.2 mm", "tool": "tool.caliper", "stand": "tp.platform.parts" },
+        { "text": "量選定新滑板的中點", "textDesktop": "量選定新滑板的中點", "hint": "射線指著新滑板中點的黃色量測點按扳機。新品是 18.0 mm，不對就不能裝。", "target": "env.spare_shelf.slot_2", "done": "env.spare_shelf.slot_2.measured", "why": "要 18.0 ± 0.2 mm", "tool": "tool.caliper", "stand": "tp.platform.parts" },
         { "text": "把游標卡尺收回工具袋", "textDesktop": "把卡尺放回工具袋", "hint": "右手把卡尺移回工具袋，放開握把就收回。", "target": "env.tool_rack.slot_5", "done": "tool.active=", "why": "用完就歸位，收尾清點才對得上", "tool": "", "stand": "tp.roof.{side}" },
         { "text": "把螺栓拿回螺栓袋", "target": "env.bolt_tray_{side}", "done": "env.bolt_tray_{side}.taken_back", "stand": "tp.platform.parts", "optional": true, "hint": "點一下螺栓盤，螺栓就拿回螺栓袋。不做也可以繼續，裝回時一樣拿得到。" },
         { "text": "拿起型號正確、無裂紋的那條", "textDesktop": "拿起選定的新滑板", "hint": "就是剛才看過標籤、翻面檢查過的那條，按握把拿起。拿錯型號或有裂紋是重大錯誤。", "target": "env.spare_shelf.slot_2", "done": "spare.{side}.picked", "why": "在檢視視窗按「選用此備品」", "tool": "", "stand": "tp.platform.parts" }
@@ -476,22 +476,23 @@
       "refSeconds": [35, 20],
       "subActions": [
         { "text": "把新滑板移到托架上方", "textDesktop": "把新滑板移到托架上方", "hint": "拿著新滑板，移到{側名}發亮的托架上方。", "target": "ip.carbon_strip_{side}.bracket", "done": "part.carbon_strip_{side}.over_bracket", "why": "滑鼠移到發亮的托架上", "tool": "", "stand": "tp.roof.{side}" },
-        { "text": "翻轉滑板，讓箭頭朝弓頭外側", "textDesktop": "按 R 讓箭頭朝外", "hint": "轉右手手腕把滑板翻面，讓「此側朝外」箭頭朝外緣。裝反是重大錯誤，也放不上去。", "target": "ip.carbon_strip_{side}.install_check", "done": "part.carbon_strip_{side}.new_orientation=out", "why": "斜面要朝弓頭外側", "tool": "", "stand": "tp.roof.{side}" },
+        { "text": "翻轉滑板，讓箭頭朝弓頭外側", "textDesktop": "按 R 讓箭頭朝外", "hint": "右手拿著滑板按 A 鍵翻面（或把右手腕轉半圈再轉回來），讓「此側朝外」箭頭朝弓頭外緣。裝反是重大錯誤，也放不上去。", "target": "ip.carbon_strip_{side}.install_check", "done": "part.carbon_strip_{side}.new_orientation=out", "why": "斜面要朝弓頭外側", "tool": "", "stand": "tp.roof.{side}" },
         { "text": "對準螺栓孔放下", "textDesktop": "對準螺栓孔點托架放下", "hint": "射線指著發亮的托架，放開握把或按扳機就會裝上。", "target": "ip.carbon_strip_{side}.bracket", "done": "part.carbon_strip_{side}.state=NewMounted && part.carbon_strip_{side}.install_distance_cm<=0.5", "why": "孔位差 {吸附} cm 內會自動吸附", "tool": "", "stand": "tp.roof.{side}" }
       ],
       "title": "安裝新滑板",
       "instruction": "新滑板拿在手上，按 R 轉向讓斜面（箭頭）朝外，然後點托架放下，4 個螺栓孔對齊就會吸附。",
-      "toolHint": "徒手；R 鍵轉向",
+      "instructionXR": "新滑板拿在右手，按 A 鍵翻面（或把右手腕轉半圈再轉回來），讓「此側朝外」箭頭朝弓頭外側；再對準托架放下，4 個螺栓孔對齊就會吸附。",
+      "toolHint": "徒手；翻面：VR 按 A、桌機按 R",
       "targetHint": "這條滑板的托架",
       "targetIds": ["ip.carbon_strip_{side}.bracket", "part.carbon_strip_{side}"],
-      "hints": { "text": "按 R 轉到箭頭朝外，再徒手點托架放下。",
+      "hints": { "text": "翻面讓箭頭朝外（VR 右手按 A 或轉手腕半圈、桌機按 R），再徒手點托架放下。",
                  "why": "斜面是讓架空線平順滑入的導角，裝反會刮線、跳弓。",
-                 "checklist": ["按 R 讓「此側朝外」箭頭朝外|part.carbon_strip_{side}.new_orientation=out", "徒手點托架放下|part.carbon_strip_{side}.state=NewMounted"],
+                 "checklist": ["翻面讓「此側朝外」箭頭朝外（VR 按 A、桌機按 R）|part.carbon_strip_{side}.new_orientation=out", "徒手點托架放下|part.carbon_strip_{side}.state=NewMounted"],
                  "highlightIds": ["ip.carbon_strip_{side}.bracket"], "showOutwardArrow": true },
       "completion": { "type": "StateEquals", "key": "part.carbon_strip_{side}.state", "value": "NewMounted" },
       "errors": [
         { "errorId": "ERR_CSR11_Reversed", "severity": "Critical", "trigger": "ChoiceEquals", "key": "part.carbon_strip_{side}.install_result", "value": "WrongOrientation", "blocks": true,
-          "what": "新滑板裝反了（箭頭朝內）。", "why": "斜面是讓架空線平順滑入的導角，裝反會讓線撞上直角邊，造成刮線、跳弓。", "fix": "轉動右手手腕把滑板翻面，讓「此側朝外」箭頭朝弓頭外側再放下。" }
+          "what": "新滑板裝反了（箭頭朝內）。", "why": "斜面是讓架空線平順滑入的導角，裝反會讓線撞上直角邊，造成刮線、跳弓。", "fix": "右手拿著滑板按 A 鍵翻面（或把右手腕轉半圈再轉回來），看到「此側朝外」箭頭朝弓頭外側再放下。桌機按 R。" }
       ]
     },
     {
@@ -504,10 +505,10 @@
         { "text": "從螺栓袋拿 3 號螺栓放回孔位", "textDesktop": "從螺栓袋拿 3 號螺栓放回孔位", "hint": "拿著扳手，射線點空的 3 號螺栓孔，螺栓會從螺栓袋放回去。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.state=Placed", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "從螺栓袋拿 4 號螺栓放回孔位", "textDesktop": "從螺栓袋拿 4 號螺栓放回孔位", "hint": "拿著扳手，射線點空的 4 號螺栓孔，螺栓會從螺栓袋放回去。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.state=Placed", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "方向切到「鎖」", "textDesktop": "方向切到「鎖」", "hint": "看左手開工具面板，右手射線點「鎖」，或左手碰橘色撥桿。方向錯會把螺栓轉出來。", "target": "", "done": "tool.socket_wrench.dir=lock", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 1 號螺栓鎖到貼合", "textDesktop": "把 1 號螺栓鎖到貼合", "hint": "射線指著 1 號螺栓按扳機套上，按住轉到貼平再放開。四支都貼平，再上扭力。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 2 號螺栓鎖到貼合", "textDesktop": "把 2 號螺栓鎖到貼合", "hint": "射線指著 2 號螺栓按扳機套上，按住轉到螺栓頭貼平再放開。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 3 號螺栓鎖到貼合", "textDesktop": "把 3 號螺栓鎖到貼合", "hint": "射線指著 3 號螺栓按扳機套上，按住轉到螺栓頭貼平再放開。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
-        { "text": "把 4 號螺栓鎖到貼合", "textDesktop": "把 4 號螺栓鎖到貼合", "hint": "射線指著 4 號螺栓按扳機套上，按住轉到螺栓頭貼平再放開。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 1 號螺栓鎖到貼合", "textDesktop": "把 1 號螺栓鎖到貼合", "hint": "射線指著 1 號螺栓按扳機套上，再按住握把轉到貼平就放開。四支都貼平，再上扭力。", "target": "ip.carbon_strip_{side}.bolt_1", "done": "ip.carbon_strip_{side}.bolt_1.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 2 號螺栓鎖到貼合", "textDesktop": "把 2 號螺栓鎖到貼合", "hint": "射線指著 2 號螺栓按扳機套上，再按住握把轉到螺栓頭貼平就放開。", "target": "ip.carbon_strip_{side}.bolt_2", "done": "ip.carbon_strip_{side}.bolt_2.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 3 號螺栓鎖到貼合", "textDesktop": "把 3 號螺栓鎖到貼合", "hint": "射線指著 3 號螺栓按扳機套上，再按住握把轉到螺栓頭貼平就放開。", "target": "ip.carbon_strip_{side}.bolt_3", "done": "ip.carbon_strip_{side}.bolt_3.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
+        { "text": "把 4 號螺栓鎖到貼合", "textDesktop": "把 4 號螺栓鎖到貼合", "hint": "射線指著 4 號螺栓按扳機套上，再按住握把轉到螺栓頭貼平就放開。", "target": "ip.carbon_strip_{side}.bolt_4", "done": "ip.carbon_strip_{side}.bolt_4.state=Snug", "why": "", "tool": "tool.socket_wrench", "stand": "tp.roof.{side}" },
         { "text": "把套筒扳手收回工具袋", "textDesktop": "把套筒扳手放回工具袋", "hint": "右手把套筒扳手移回工具袋，放開握把就收回。", "target": "env.tool_rack.slot_6", "done": "tool.active=", "why": "用完就歸位，收尾清點才對得上", "tool": "", "stand": "tp.roof.{side}" }
       ],
       "title": "裝回螺栓並預鎖",
@@ -604,8 +605,8 @@
       "refSeconds": [50, 30],
       "subActions": [
         { "text": "從工具袋拿出游標卡尺", "textDesktop": "到工具袋拿起游標卡尺", "hint": "任一手伸到工具袋按握把，卡尺會拿在右手。兩條新滑板要一樣高。", "target": "env.tool_rack.slot_5", "done": "tool.active=tool.caliper", "why": "工具袋", "tool": "tool.caliper", "stand": "tp.roof.inner" },
-        { "text": "量靠關節新滑板的中點", "textDesktop": "量靠關節新滑板中點", "hint": "射線指著靠關節新滑板中點的藍色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_mid", "done": "ip.carbon_strip_L.measure_mid.new_measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.inner" },
-        { "text": "量外側新滑板的中點", "textDesktop": "量外側新滑板中點", "hint": "射線指著外側新滑板中點的藍色量測點按扳機。兩條差要在 1.0 mm 以內。", "target": "ip.carbon_strip_R.measure_mid", "done": "ip.carbon_strip_R.measure_mid.new_measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.outer" },
+        { "text": "量靠關節新滑板的中點", "textDesktop": "量靠關節新滑板中點", "hint": "射線指著靠關節新滑板中點的黃色量測點按扳機，讀數自動帶入。", "target": "ip.carbon_strip_L.measure_mid", "done": "ip.carbon_strip_L.measure_mid.new_measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.inner" },
+        { "text": "量外側新滑板的中點", "textDesktop": "量外側新滑板中點", "hint": "射線指著外側新滑板中點的黃色量測點按扳機。兩條差要在 1.0 mm 以內。", "target": "ip.carbon_strip_R.measure_mid", "done": "ip.carbon_strip_R.measure_mid.new_measured", "why": "", "tool": "tool.caliper", "stand": "tp.roof.outer" },
         { "text": "兩點量完自動填入作業單", "textDesktop": "兩個讀數填入作業單", "hint": "兩點量完會自動填進作業單，不用另外按。讀數會留著，交車時要核對。", "target": "env.work_order", "done": "workorder.height_diff", "why": "差值 ≤ 1.0 mm", "tool": "", "stand": "" },
         { "text": "把游標卡尺收回工具袋", "textDesktop": "把卡尺放回工具袋", "hint": "右手把卡尺移回工具袋，放開握把就收回。", "target": "env.tool_rack.slot_5", "done": "tool.active=", "why": "用完就歸位，收尾清點才對得上", "tool": "", "stand": "tp.roof.inner" }
       ],

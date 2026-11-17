@@ -21,7 +21,7 @@ namespace PantographSim.UI
                 case SimIds.ToolVoltageDetector: return "扳機點驗電器自檢器（綠燈）→ 扳機點弓頭接地掛點";
                 case SimIds.ToolGroundingRod: return "扳機點平台接地端子 → 看左手開工具面板點「拉線確認」→ 扳機點弓頭接地掛點";
                 case SimIds.ToolCaliper: return "看左手開工具面板：合攏量爪、ZERO，也可用左手指尖碰量爪\n扳機點量測點＝量；工具面板「填入作業單」一按就填";
-                case SimIds.ToolSocket: return "扳機點螺栓套上，按住扳機＝轉（每秒 90°）\n看左手開工具面板選鬆／鎖和套筒，也可用左手指尖碰橘色撥桿；扳手頭碰套筒座＝換套筒";
+                case SimIds.ToolSocket: return "扳機點螺栓套上，再按住握把＝轉（每秒 90°），放開就停\n看左手開工具面板選鬆／鎖和套筒，也可用左手指尖碰橘色撥桿；扳手頭碰套筒座＝換套筒";
                 case SimIds.ToolTorque: return "看左手開工具面板點 +0.5／−0.5，也可用左手指尖碰綠、紅小方塊\n扳機點螺栓後按住扳機＝加力，喀一聲就放開";
                 case SimIds.ToolCloth: return "按住扳機，用射線掃過托架上的黑色碳粉";
                 case SimIds.ToolMarker: return "扳機點已鎖到扭力的螺栓，畫防鬆標記";

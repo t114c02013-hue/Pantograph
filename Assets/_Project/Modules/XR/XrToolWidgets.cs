@@ -13,7 +13,7 @@ namespace PantographSim.XR
     /// ・扭力：左手碰 Poke_Plus／Poke_Minus，一下 ±0.5；按住 0.4 s 後每秒 4 格 →「set:+|-」（範圍由 TorqueWrenchTool 夾在 5–50）。
     /// ・卡尺：量爪尖 3 cm 內有量測點就自動吸附量測（等同點擊量測點）；量到就由 XrPlayer 寫 xr.fill.auto（介面把讀數填進那個量測點的格子）；離開就合攏。
     ///   ZERO：左手碰 Poke_Zero →「zero」（右扳機在沒有指著東西時送同一個指令，見 XrPlayer）；左手碰量爪 FX_Jaw＝合攏。
-    /// ・新滑板翻面：抓著滑板轉手腕超過 90° →「carried rotate180」。
+    /// ・新滑板翻面：抓著滑板轉手腕超過 90° →「carried rotate180」（一轉一回只翻一次）；也可按右手 A（XrPlayer）。
     /// 只有右手正拿著的那件工具的節點會啟用；沒拿工具全停用。poke 到時左手輕震。
     /// shortcut: 節點掛在右手 Attach_Tool 上的小方塊（不是工具 prefab 裡），用距離判定碰觸，不經 XRI 的 poke 互動；R2 的 ContactRouter 再換成真正的接觸。
     /// 手上是建模師 B 的新模型（Held_*，有同名節點 Socket_Mount、Poke_*、FX_Jaw、Tip）時，小方塊跟著模型的節點走，卡尺的量爪 FX_Jaw 照讀數滑動；
@@ -35,7 +35,7 @@ namespace PantographSim.XR
         readonly HoldRepeater plus = new HoldRepeater(), minus = new HoldRepeater();
         readonly DwellTimer seatDwell = new DwellTimer(ToolWidgetLogic.SocketDwellSeconds);
         string snapped = "";
-        bool carrying, flipped;
+        bool carrying, flipArmed;
         float grabRoll;
 
         public void Setup(Transform anchor, Transform tip, XRBaseController left) { toolAnchor = anchor; pokeTip = tip; leftController = left; }
@@ -173,7 +173,7 @@ namespace PantographSim.XR
             string near = "";
             var tipT = modelTip != null && tool == SimIds.ToolCaliper ? modelTip : jawTip;   // 新模型：量爪尖
             if (tool == SimIds.ToolCaliper && Sim.Registry != null && tipT != null)
-                near = ToolWidgetLogic.Nearest(tipT.position, Sim.Registry.Ids.Where(id => id.Contains(".measure_") && s.Has(id + ".true"))
+                near = ToolWidgetLogic.Nearest(tipT.position, Sim.Registry.Ids.Where(id => id.Contains(".measure_") && s.Has(id + ".true") && SimIds.MeasurePointActive(s, id))
                     .Select(id => new KeyValuePair<string, Vector3>(id, Sim.Registry.TryGetPosition(id, out var p) ? p : Vector3.one * 1e4f)), ToolWidgetLogic.CaliperSnapRadius);
             if (near != snapped)
             {
@@ -188,12 +188,10 @@ namespace PantographSim.XR
             bool now = false;
             foreach (var side in new[] { "L", "R" }) if (s.Get(SimIds.Strip(side) + ".state") == "Carried") now = true;
             float roll = toolAnchor.parent != null ? toolAnchor.parent.localEulerAngles.z : 0f;
-            if (now && !carrying) { grabRoll = roll; flipped = false; }
+            if (now && !carrying) { grabRoll = roll; flipArmed = true; }
             carrying = now;
             if (!carrying) return;
-            float d = Mathf.Abs(Mathf.DeltaAngle(grabRoll, roll));
-            bool f = flipped ? d > 45f : d > 90f;   // 轉過 90° 翻面；轉回 45° 內才算回來
-            if (f != flipped) { flipped = f; Send("carried", "rotate180"); }
+            if (ToolWidgetLogic.FlipTwist(grabRoll, roll, ref flipArmed)) Send("carried", "rotate180");   // terry 2026-11-17：轉一下翻一次，轉回來不再翻回去
         }
     }
 }

@@ -148,6 +148,7 @@ namespace PantographSim.Editor
                     var mp = Prim(PrimitiveType.Sphere, "measure_" + p, root.transform, new Vector3(x, top + 0.002f, 0), Vector3.one * 0.016f, mats["measure"]);
                     mp.AddComponent<InteractionPointMarker>().Configure($"ip.carbon_strip_{side}.measure_{p}", $"{(side == "L" ? "靠關節" : "外側")}滑板 量測點（{(p == "left" ? "左" : p == "mid" ? "中" : "右")}）");
                     mp.AddComponent<Highlightable>();
+                    mp.AddComponent<MeasurePointGate>();   // terry 2026-11-17：只有目前要量的那一點亮黃光、能量
                 }
 
                 var col = root.AddComponent<BoxCollider>();

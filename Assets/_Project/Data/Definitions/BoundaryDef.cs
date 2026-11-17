@@ -12,6 +12,7 @@ namespace PantographSim.Data
 
         [Tooltip("Walkable 外緣往內縮（m）")] public float inset = 0.15f;
         public Rect[] closed = new Rect[0], open = new Rect[0];
+        [Tooltip("terry 2026-11-17：車頂頭部邊界用的範圍（XZ，未內縮）：只挖絕緣子、母線、避雷器，不挖集電弓會動的段與底架（有人在車頂時弓一定降下或吊走，頭可以伸到弓上方量測、裝滑板；腳仍由 Walkable 與 Blocker 擋）。建置時由 RoofSiteBuilder 寫入")] public Rect[] roofHeadRects = new Rect[0];
 
         // ---------- terry 134B／185（2026-11-15）車頂墜落區：數值由建置時從 RoofSceneDef 推導寫入，執行期只讀這份 ----------
         [Tooltip("車頂邊 E（車體半寬）")] public float roofEdge = 1.325f;

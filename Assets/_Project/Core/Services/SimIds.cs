@@ -95,11 +95,13 @@ namespace PantographSim.Core
         }
 
         /// <summary>射線要穿過去的東西：手上拿著的零件；檢測點只有在目前目標是弓頭或它自己時才收射線。</summary>
+        /// <summary>terry 2026-11-17：滑板量測點只有「目前這個小動作要量的那一點」亮黃光、能量（hint.sub_target）；其他點不顯示、不收射線、卡尺不吸附。</summary>
+        public static bool MeasurePointActive(ISimState s, string id) => s != null && !string.IsNullOrEmpty(id) && s.Get("hint.sub_target") == id;
+
         public static bool RayIgnores(ISimState s, string id)
         {
             if (id == LowerCheckId) { string t = s.Get("hint.sub_target"); return t != PanHead && t != LowerCheckId; }
-            if (id.Contains(".measure_")) return s.Get(ActiveTool) != ToolCaliper;   // 量測點只有拿卡尺才收射線，不然蓋住滑板
-            if (id.StartsWith("ip.cab.pan_indicator")) return InputMode.XrActive;   // VR 查看燈號按升降面板上的按鈕；這顆球擋在 ▼ 前面
+            if (id.Contains(".measure_")) return s.Get(ActiveTool) != ToolCaliper || !MeasurePointActive(s, id);   // 量測點只有拿卡尺、而且是目前要量的那一點才收射線
             return s.Get(id + ".state") == "Carried" || (id.Length > 0 && id == s.Get("hand.item"));
         }
 

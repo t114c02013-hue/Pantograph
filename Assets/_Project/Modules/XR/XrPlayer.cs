@@ -74,6 +74,7 @@ namespace PantographSim.XR
                 Sim.Bus.Unsubscribe<VideoStopped>(OnVideoStopped);
             }
             PointerState.XrTriggerHeld = false;
+            PointerState.XrGripHeld = false;
         }
 
         void Bind()
@@ -180,7 +181,7 @@ namespace PantographSim.XR
         void Execute(XrCommand c)
         {
             if (CoachCounts(c.command, PressingUiButton())) coach?.Notify(c);
-            if (BlockedInReplay(c.command)) { PointerState.XrTriggerHeld = false; return; }
+            if (BlockedInReplay(c.command)) { PointerState.XrTriggerHeld = false; PointerState.XrGripHeld = false; return; }
             switch (c.command)
             {
                 case "Use":
@@ -189,6 +190,8 @@ namespace PantographSim.XR
                     if (c.pressed && !PointerState.OverUi) Click();
                     break;
                 case "Grab":
+                    // terry 2026-11-17：套筒扳手已套在射線指著的螺栓上，右握把＝轉（放開就停），不是拿放工具
+                    if (c.pressed ? WrenchTurnsHere() : PointerState.XrGripHeld) { PointerState.XrGripHeld = c.pressed; if (c.pressed) Haptic(0.15f, 0.04f); break; }
                     if (c.pressed) GrabStart(); else GrabEnd();
                     break;
                 case "PanelGrab":   // 左握把：抓面板把手由 XRI 處理；手在工具袋前就拿、放工具
@@ -201,6 +204,8 @@ namespace PantographSim.XR
                     leftHandActing = false;
                     break;
                 case "ResetTool":
+                    if (CarriedStrip() != "") { Send("carried", "rotate180"); Haptic(0.25f, 0.06f); break; }   // terry 2026-11-17：拿著新滑板時 A＝翻面
+                    if (!string.IsNullOrEmpty(S.Get("hand.item"))) break;   // 拿著其他零件時 A 不作用
                     UiCommands.Issue(UiCommands.ResetTool, "xr.A");
                     Sim.Bus.Publish(new ActionRequested { targetId = "tool.belt", text = "reset", toolId = "", time = SimClock.Now });
                     Haptic(0.25f, 0.06f);
@@ -246,6 +251,13 @@ namespace PantographSim.XR
                     break;
             }
         }
+
+        /// <summary>手上是套筒扳手、已套在射線指著的那支螺栓上：右握把用來轉，不拿放工具。</summary>
+        bool WrenchTurnsHere() => GripTurnsWrench(S.Get(SimIds.ActiveTool), S.Get(SimIds.ToolSocket + ".engaged"), hoveredId);
+
+        /// <summary>純函式（測試用）：拿套筒扳手、已套上、射線正指著那支螺栓。</summary>
+        public static bool GripTurnsWrench(string activeTool, string engaged, string hoveredId) =>
+            activeTool == SimIds.ToolSocket && !string.IsNullOrEmpty(engaged) && engaged == hoveredId;
 
         static void Send(string target, string text, string pointId = "") =>
             Sim.Bus.Publish(new ActionRequested { targetId = target, text = text, pointId = pointId, toolId = "", time = SimClock.Now });

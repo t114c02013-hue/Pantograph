@@ -24,6 +24,7 @@ namespace PantographSim.XR
         [SerializeField] string startPointId = "tp.platform.lift";
         [SerializeField] XrFader fader;
         [SerializeField] float launchSpeed = 7f, snapRadius = 1.6f;
+        [Tooltip("terry 2026-11-17：一般拋物線找不到站點時，再用這個較快的初速試一次（從地面傳到 3.65 m 高的平台）")] [SerializeField] float farLaunchSpeed = 9f;
         [Tooltip("R1.5b b2：傳送限制（吊物懸空一律不能傳送）")] [SerializeField] PantographSim.Data.TeleportRule rule;
 
         public void SetRule(PantographSim.Data.TeleportRule r) { rule = r; XrTeleportPoint.Rule = r; }
@@ -93,8 +94,8 @@ namespace PantographSim.XR
         void Update()
         {
             if (!aiming || aimOrigin == null) return;
-            var landing = TraceArc(out bool blocked);
-            target = PickTarget(points, landing, blocked, snapRadius);
+            float floor = origin != null ? origin.transform.position.y : 0f;
+            target = Aim(points, aimOrigin.position, aimOrigin.forward, floor, new[] { launchSpeed, farLaunchSpeed }, snapRadius, arcPoints);
             bool locked = target != null && !target.Unlocked(Sim.State);
             foreach (var p in points) p.ShowMarker(true, p == target, !p.Unlocked(Sim.State), Head);
             if (arc != null)
@@ -107,11 +108,21 @@ namespace PantographSim.XR
             }
         }
 
-        /// <summary>沿拋物線取樣到碰到東西或落到地面高度，回傳落點。</summary>
-        Vector3 TraceArc(out bool blocked)
+        /// <summary>
+        /// terry 2026-11-17：依序用 speeds 的初速畫拋物線，第一條找到站點的就用它（近處照舊用一般初速；地面瞄平台這種一般初速到不了的才用較快的）。
+        /// 都找不到就回 null，arc 留第一條（一般初速）的取樣點給畫線用。
+        /// </summary>
+        public static XrTeleportPoint Aim(IEnumerable<XrTeleportPoint> pts, Vector3 from, Vector3 forward, float floor, float[] speeds, float snapRadius, List<Vector3> arc)
         {
-            float floor = origin != null ? origin.transform.position.y : 0f;
-            return TeleportArc.Trace(aimOrigin.position, aimOrigin.forward * launchSpeed, floor, SceneLayers.TeleportMask, arcPoints, out blocked);
+            var list = pts as IList<XrTeleportPoint> ?? pts.ToList();
+            foreach (var v in speeds)
+            {
+                var landing = TeleportArc.Trace(from, forward * v, floor, SceneLayers.TeleportMask, arc, out bool blocked);
+                var t = PickTarget(list, landing, blocked, snapRadius);
+                if (t != null) return t;
+            }
+            if (speeds.Length > 1) TeleportArc.Trace(from, forward * speeds[0], floor, SceneLayers.TeleportMask, arc, out _);
+            return null;
         }
 
         /// <summary>terry 試玩：拋物線撞到邊界就沒有目標；看得到的可走地面都能傳，不分區域（太遠用 B 鍵或站點標記）。</summary>

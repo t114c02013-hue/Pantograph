@@ -261,13 +261,20 @@ namespace PantographSim.Editor.XR
         public static void BuildBoundary(StringBuilder sb)
         {
             var def = R1Data.Boundary;
+            bool IsRoofWalk(BoxCollider c) => c.transform.parent != null && c.transform.parent.parent != null && c.transform.parent.parent.name == "ENV_RoofSection";
             var walk = Object.FindObjectsOfType<BoxCollider>(true).Where(c => c.gameObject.layer == LayerMask.NameToLayer(SceneLayers.Walkable)).ToList();
             // 教學箱規格 4.4：地面維修區的 Walkable 會避開教學箱分成幾塊，頭的邊界仍用外框一整塊（頭伸進箱子不推回）
             var rd = R1Data.RoofScene;
             var maint = Rect.MinMaxRect(rd.maintMinXZ.x, rd.maintMinXZ.y, rd.maintMaxXZ.x, rd.maintMaxXZ.y);
-            List<Rect> Rects(IEnumerable<BoxCollider> cs) => cs.Any(c => c.name.StartsWith(RoofSiteBuilder.MaintWalkName))
-                ? cs.Where(c => !c.name.StartsWith(RoofSiteBuilder.MaintWalkName)).Select(BoundaryLogic.WalkRect).Append(maint).ToList()
-                : cs.Select(BoundaryLogic.WalkRect).ToList();
+            // terry 2026-11-17：車頂的 Walkable 換成 roofHeadRects（不挖集電弓會動的段與底架，頭可伸到降下的弓頭上方）
+            List<Rect> Rects(IEnumerable<BoxCollider> cs)
+            {
+                var list = cs.ToList();
+                var rects = list.Where(c => !c.name.StartsWith(RoofSiteBuilder.MaintWalkName) && !IsRoofWalk(c)).Select(BoundaryLogic.WalkRect).ToList();
+                if (list.Any(c => c.name.StartsWith(RoofSiteBuilder.MaintWalkName))) rects.Add(maint);
+                if (list.Any(IsRoofWalk)) rects.AddRange(def.roofHeadRects);
+                return rects;
+            }
             def.open = BoundaryLogic.Erode(Rects(walk), def.inset);
             def.closed = BoundaryLogic.Erode(Rects(walk.Where(c => c.name != "Walkable_Bridge")), def.inset);
             var (strips, fall, plats) = BoundaryLogic.RoofFallStrips(rd, def);

@@ -276,7 +276,7 @@ namespace PantographSim.Tests
         }
 
         /// <summary>R1.5a 收尾時的按鍵表（列內容的雜湊）；R1.5b 不新增控制器按鍵（設計原則 2）。</summary>
-        const string R1BindingHash = "DB3F300D60F6FAF5";   // 255 列（terry 試玩：加左扳機看工具用法）；前一版 238 列（第 6 點補四支工具、右搖桿按下）；git 上 8eea3cc（R1.5a 基線）以來這個表沒變過
+        const string R1BindingHash = "9AEE1A24F85512B8";   // 270 列（terry 2026-11-17：新增「拿著零件」情境，A＝翻面；套筒扳手情境的扳機／握把說明改成「扳機套上、握把轉」；沒有新增實體按鍵）；前一版 DB3F300D60F6FAF5 255 列（terry 試玩：加左扳機看工具用法）；前一版 238 列（第 6 點補四支工具、右搖桿按下）；git 上 8eea3cc（R1.5a 基線）以來這個表沒變過
 
         [Test]
         public void InputBindingTable_SameAsR1()

@@ -574,14 +574,14 @@ namespace PantographSim.Tests
             Assert.AreEqual(0, PantographSim.XR.XrPlayer.NearestSlot(slots, new UnityEngine.Vector3(0f, 1.3f, 0.15f), radius), "打到大框：不拿");
         }
 
-        /// <summary>第 14 輪：弓位指示燈的球在 VR 不收射線，桌面照舊。</summary>
+        /// <summary>第 14 輪：弓位指示燈的球在 VR 不收射線（擋在浮空面板的 ▼ 前面）。terry 2026-11-17：浮空面板拿掉，VR 直接用射線點升降盒上的燈查看，桌面照舊。</summary>
         [Test]
         public void PanIndicator_NoRayInVr()
         {
             var s = new SimState(new EventBus());
             Assert.IsFalse(SimIds.RayIgnores(s, "ip.cab.pan_indicator"), "桌面點得到");
             InputMode.SetXr(true);
-            try { Assert.IsTrue(SimIds.RayIgnores(s, "ip.cab.pan_indicator"), "VR 不擋 ▼"); }
+            try { Assert.IsFalse(SimIds.RayIgnores(s, "ip.cab.pan_indicator"), "VR 也直接點升降盒上的燈（沒有浮空面板了）"); }
             finally { InputMode.SetXr(false); }
         }
 

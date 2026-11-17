@@ -129,6 +129,7 @@ namespace PantographSim.UI
 
             PlaceDialog(1f);
             PlaceLift();
+            lift.gameObject.SetActive(false);   // terry 2026-11-17：VR 只留升降盒實體（▲▼ 鈕指著按住扳機、弓位燈），舊的浮空升降面板不顯示
         }
 
         RectTransform liftPanel;

@@ -62,7 +62,9 @@ namespace PantographSim.Tests
                 // b361a6f 已核准：地面維修區 Walkable 避開教學箱分成幾塊，頭部邊界仍用維修區整塊（頭伸進箱子不推回，改由防穿透變暗處理）
                 var rd = AssetDatabase.LoadAssetAtPath<RoofSceneDef>("Assets/_Project/Modules/Worksite/Data/RoofSceneDef.asset");
                 var maint = Rect.MinMaxRect(rd.maintMinXZ.x, rd.maintMinXZ.y, rd.maintMaxXZ.x, rd.maintMaxXZ.y);
-                var want = BoundaryLogic.Erode(walk.Where(c => !c.name.StartsWith(RoofSiteBuilder.MaintWalkName)).Select(BoundaryLogic.WalkRect).Append(maint).ToList(), Def.inset);
+                // terry 2026-11-17：車頂的 Walkable 換成 roofHeadRects（不挖集電弓會動的段與底架，頭可伸到降下的弓頭上方）
+                bool roofWalk(BoxCollider c) => c.transform.parent != null && c.transform.parent.parent != null && c.transform.parent.parent.name == "ENV_RoofSection";
+                var want = BoundaryLogic.Erode(walk.Where(c => !c.name.StartsWith(RoofSiteBuilder.MaintWalkName) && !roofWalk(c)).Select(BoundaryLogic.WalkRect).Append(maint).Concat(Def.roofHeadRects).ToList(), Def.inset);
                 var strips = BoundaryLogic.RoofFallStrips(Roof, Def).strips;   // terry 185：車頂兩側邊界帶接在 Walkable 內縮之後
                 Assert.AreEqual(want.Length + strips.Length, Def.open.Length);
                 for (int i = 0; i < want.Length; i++) Assert.Less((want[i].min - Def.open[i].min).magnitude + (want[i].max - Def.open[i].max).magnitude, 1e-3f);
@@ -336,7 +338,9 @@ namespace PantographSim.Tests
             Assert.IsFalse(SimIds.RayIgnores(s, SimIds.LowerCheckId), "第 1 步要點得到");
             Assert.IsTrue(SimIds.RayIgnores(s, "ip.carbon_strip_L.measure_mid"), "空手：量測點不蓋住滑板");
             s.Set(SimIds.ActiveTool, SimIds.ToolCaliper);
-            Assert.IsFalse(SimIds.RayIgnores(s, "ip.carbon_strip_L.measure_mid"), "拿卡尺要點得到");
+            Assert.IsTrue(SimIds.RayIgnores(s, "ip.carbon_strip_L.measure_mid"), "terry 2026-11-17：拿卡尺但不是目前要量的點，不收射線");
+            s.Set("hint.sub_target", "ip.carbon_strip_L.measure_mid");
+            Assert.IsFalse(SimIds.RayIgnores(s, "ip.carbon_strip_L.measure_mid"), "拿卡尺、而且是目前要量的那一點：點得到");
         }
 
         /// <summary>第 16 步：教學指向型號正確的那條，條件跟著換；其他模式不給答案。</summary>

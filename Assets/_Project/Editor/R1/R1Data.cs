@@ -75,8 +75,10 @@ namespace PantographSim.Editor
             get
             {
                 var t = Ensure<InputBindingTable>(InputBindingsPath);
-                if (t.rows != null && t.rows.Length > 0) return t;
-                t.rows = InputBindingTable.CreateDefault().rows;
+                var def = InputBindingTable.CreateDefault().rows;
+                string Sig(InputBindingTable.Row r) => r.context + "|" + r.control + "|" + r.functionId + "|" + r.labelKey + "|" + r.enabled;
+                if (t.rows != null && t.rows.Select(Sig).SequenceEqual(def.Select(Sig))) return t;   // terry 2026-11-17：預設表改了（新增「拿著零件」情境、情境說明）就重建
+                t.rows = def;
                 EditorUtility.SetDirty(t);
                 AssetDatabase.SaveAssets();
                 return t;

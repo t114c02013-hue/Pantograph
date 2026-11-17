@@ -70,10 +70,10 @@ namespace PantographSim.XR
         public string socketSize;
         public bool errorOpen, tutorial;
 
-        /// <summary>按鍵表的情境（優先順序：錯誤視窗 → 其他彈窗 → 控制器教學 → 手上工具 → 空手）。</summary>
+        /// <summary>按鍵表的情境（優先順序：錯誤視窗 → 其他彈窗 → 控制器教學 → 手上工具 → 拿著零件 → 空手）。</summary>
         public string BindingContext =>
             errorOpen ? Data.InputBindingTable.ErrorOpen : dialogOpen ? Data.InputBindingTable.PanelOpen : tutorial ? Data.InputBindingTable.Tutorial
-            : !string.IsNullOrEmpty(heldTool) ? Data.InputBindingTable.ToolPrefix + heldTool : Data.InputBindingTable.Empty;
+            : !string.IsNullOrEmpty(heldTool) ? Data.InputBindingTable.ToolPrefix + heldTool : carrying ? Data.InputBindingTable.Carrying : Data.InputBindingTable.Empty;
     }
 
     /// <summary>

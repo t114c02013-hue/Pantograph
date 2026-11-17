@@ -14,7 +14,7 @@ namespace PantographSim.Data
     public class InputBindingTable : ScriptableObject
     {
         public const string ResourceName = "InputBindingTable";
-        public const string Empty = "Empty", PanelOpen = "PanelOpen", ErrorOpen = "ErrorOpen", Tutorial = "Tutorial", ToolPrefix = "Tool:";
+        public const string Empty = "Empty", PanelOpen = "PanelOpen", ErrorOpen = "ErrorOpen", Tutorial = "Tutorial", Carrying = "Carrying", ToolPrefix = "Tool:";
 
         [Serializable]
         public class Row
@@ -83,7 +83,7 @@ namespace PantographSim.Data
             {
                 case "RightStick": return false;   // 沒有功能
                 case "RightStickClick": return context == ToolPrefix + "tool.lockout_tag" || context == ToolPrefix + "tool.megger";   // ToolDefinition.secondaryAction
-                case "A": return tool;                  // 重設工具：彈窗開著（PanelOpen／ErrorOpen）或空手時沒作用
+                case "A": return tool || context == Carrying;   // 重設工具：彈窗開著（PanelOpen／ErrorOpen）或空手時沒作用；拿著滑板時＝翻面（terry 2026-11-17）
                 case "LeftTrigger": return tool;        // 手上有工具才有用法可看
                 case "LeftPoke": return tool;           // 只有拿著工具時，工具上的撥桿、± 鈕、ZERO 才啟用
                 default: return true;                   // 其他鍵在所有情境都有作用
@@ -92,11 +92,20 @@ namespace PantographSim.Data
 
         static IEnumerable<Row> DefaultRows()
         {
-            var contexts = new List<string> { Empty, PanelOpen, ErrorOpen, Tutorial };
+            var contexts = new List<string> { Empty, PanelOpen, ErrorOpen, Tutorial, Carrying };
             contexts.AddRange(Tools.Select(x => ToolPrefix + x));
             foreach (var c in contexts)
                 foreach (var (hand, control, fn, label) in Controls)
-                    yield return new Row { context = c, hand = hand, control = control, functionId = fn, labelKey = label, enabled = EnabledIn(c, control) };
+                    yield return new Row { context = c, hand = hand, control = control, functionId = fn, labelKey = LabelIn(c, control, label), enabled = EnabledIn(c, control) };
+        }
+
+        /// <summary>terry 2026-11-17：同一顆鍵在某些情境的說明不同（功能不變，由執行端依情境解讀）。</summary>
+        static string LabelIn(string context, string control, string label)
+        {
+            if (context == Carrying && control == "A") return "翻面（拿著新滑板時；也可以把右手腕轉半圈再轉回來）";
+            if (context == ToolPrefix + "tool.socket_wrench" && control == "RightTrigger") return "指著螺栓按一下＝套上套筒（也可點備品盤、空孔放回螺栓）";
+            if (context == ToolPrefix + "tool.socket_wrench" && control == "RightGrip") return "套上後按住＝轉（方向照工具面板的「鬆／鎖」）；指著工具袋＝放回";
+            return label;
         }
     }
 

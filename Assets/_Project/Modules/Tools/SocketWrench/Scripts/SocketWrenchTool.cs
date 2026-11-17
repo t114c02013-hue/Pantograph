@@ -5,11 +5,15 @@ namespace PantographSim.Tools
 {
     /// <summary>
     /// 套筒扳手：套筒 10/13/17 mm、方向「鬆／鎖」（介面切換）。點螺栓套上後，用滾輪（每格 45°）或按住左鍵左右拖曳旋轉，累計角度。
+    /// VR（terry 2026-11-17）：扳機點螺栓＝套上；套上後按住右握把＝朝設定方向轉（每秒 90°），放開就停。
     /// 螺栓已脫出時點它＝放進零件盒；方向是「鎖」且孔位空著時點它＝從零件盒取螺栓放回孔位。
     /// </summary>
     public class SocketWrenchTool : ToolBase
     {
-        const float XrDegreesPerSecond = 90f;
+        public const float XrDegreesPerSecond = 90f;
+
+        /// <summary>VR 這一幀要轉幾度（terry 2026-11-17：套上後只看握把；扳機只負責套上）。</summary>
+        public static float XrTurnDegrees(bool xr, bool gripHeld, float dt) => xr && gripHeld ? XrDegreesPerSecond * dt : 0f;
         string engaged = "";
         bool dragging;
         float lastX;
@@ -71,9 +75,9 @@ namespace PantographSim.Tools
             if (dragging)
             {
                 if (Input.GetMouseButton(0)) { deg += Mathf.Abs(Input.mousePosition.x - lastX) * SocketLogic.DegreesPerPixel; lastX = Input.mousePosition.x; }
-                else if (PointerState.XrTriggerHeld) deg += XrDegreesPerSecond * Time.deltaTime;   // VR：按住扳機朝設定方向轉
                 else dragging = false;
             }
+            deg += XrTurnDegrees(InputMode.XrActive, PointerState.XrGripHeld, Time.deltaTime);   // VR：套上後按住握把朝設定方向轉
             if (deg <= 0f) return;
             if (!Ask(engaged, "rotate")) { Release(); return; }
             Perform(engaged, $"rotate:{State.Get(Key("size"), "10")}:{State.Get(Key("dir"), "loosen")}", deg);

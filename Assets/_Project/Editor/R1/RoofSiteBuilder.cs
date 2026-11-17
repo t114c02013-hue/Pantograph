@@ -381,6 +381,10 @@ namespace PantographSim.Editor
             var obstacles = moving.Concat(new[] { busbar, arrB }.Select(b => Grow(b, m))).Concat(statics).ToList();
             res.obstacles.AddRange(obstacles);
             var walk = new List<Rect> { Rect.MinMaxRect(-walkHalf, z0, walkHalf, z1), Rect.MinMaxRect(walkHalf, zb0, wide, zb1), Rect.MinMaxRect(-wide, zb0, -walkHalf, zb1) };
+            // terry 2026-11-17：頭部邊界另算一份——集電弓會動的段（升降全程範圍）與底架不挖，頭在車頂可以伸到降下的弓頭上方量測、裝滑板（XrRigBuilder 用它取代車頂 Walkable）
+            var headWalk = new List<Rect>(walk);
+            foreach (var o in new[] { busbar, arrB }.Select(b => Grow(b, m)).Concat(insulatorV.Select(b => Grow(b, d.staticCarveInflate)))) headWalk = headWalk.SelectMany(r => Subtract(r, XZ(o))).ToList();
+            R1Data.Boundary.roofHeadRects = headWalk.ToArray(); EditorUtility.SetDirty(R1Data.Boundary);
             foreach (var o in obstacles) walk = walk.SelectMany(r => Subtract(r, XZ(o))).ToList();
             int wi = 0;
             foreach (var r in walk)
@@ -681,6 +685,16 @@ namespace PantographSim.Editor
             lamp.AddComponent<ControlPanelLamp>().Configure("ip.cab.pan_indicator", "弓位指示燈");
             lamp.GetComponent<ControlPanelLamp>().Setup(lens);
             lamp.AddComponent<Highlightable>();
+            // terry 2026-11-17：舊的浮空升降面板拿掉，▲▼ 就是升降盒上的實體按鈕：VR 射線指著按住扳機＝升／降，放開就停（PressFollow 照舊跟著陷下去）
+            foreach (var (node, cmd, label) in new[] { ("Btn_Up", "Up", "升弓 ▲（按住）"), ("Btn_Down", "Down", "降弓 ▼（按住）") })
+            {
+                var btn = box.GetComponentsInChildren<Transform>(true).First(t => t.name == node && t.parent == box.transform);
+                var lb = LocalBounds(btn, btn.GetComponentsInChildren<MeshFilter>(true)).Value;
+                var bc = btn.gameObject.AddComponent<BoxCollider>(); bc.center = lb.center; bc.size = Vector3.Max(lb.size, Vector3.one * 0.03f);
+                var hold = btn.gameObject.AddComponent<LiftHoldButton>(); hold.Configure("ip.lift_box." + cmd.ToLowerInvariant(), label); hold.SetCommand(cmd);
+                btn.gameObject.AddComponent<Highlightable>();
+                res.ids[hold.Id] = btn;
+            }
             res.ids["ip.cab.pan_indicator"] = lamp.transform;
 
             // 接地母線端子（黃綠），接地線畫到弓頭接地掛點

@@ -14,6 +14,18 @@ namespace PantographSim.XR
         public const float CaliperStableSeconds = 0.5f;  // 讀數穩定多久自動填入作業單
         public const float TorqueHoldDelay = 0.4f, TorqueRepeatPerSecond = 4f;
 
+        /// <summary>
+        /// terry 2026-11-17：拿著新滑板轉手腕翻面。轉過 90° 翻一次；手腕轉回 45° 內才能再翻（一轉一回只算一次）。
+        /// 回傳這一幀要不要送「rotate180」；armed 是「可以再翻」的狀態（呼叫端保存）。
+        /// </summary>
+        public static bool FlipTwist(float grabRoll, float roll, ref bool armed)
+        {
+            float d = Mathf.Abs(Mathf.DeltaAngle(grabRoll, roll));
+            if (armed && d > 90f) { armed = false; return true; }
+            if (!armed && d < 45f) armed = true;
+            return false;
+        }
+
         /// <summary>撥桿：一次切換一次。</summary>
         public static string ToggleDir(string current) => current == "lock" ? "loosen" : "lock";
 
