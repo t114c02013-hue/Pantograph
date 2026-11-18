@@ -43,8 +43,11 @@ namespace PantographSim.Tests
                 var box = Find(scene, "LiftControlBox");
                 var body = box.GetComponentsInChildren<Renderer>(true).First(r => r.name == "Body").bounds;
                 Assert.AreEqual(0.60f, body.size.y, 0.01f, "盒高 0.60");
-                Assert.AreEqual(1.12f, Find(scene, "Btn_Up", "LiftControlBox").position.y, 0.01f, "▲ 高度不變");
-                Assert.AreEqual(1.04f, Find(scene, "Btn_Down", "LiftControlBox").position.y, 0.01f, "▼ 高度不變");
+                // terry 2026-11-18：按鈕放大（Ø66 mm、黃色護圈），中心改在站立手指的 1.22／1.10 m，中心距 0.12 m
+                Assert.AreEqual(1.22f, Find(scene, "Btn_Up", "LiftControlBox").position.y, 0.01f, "▲ 高度");
+                Assert.AreEqual(1.10f, Find(scene, "Btn_Down", "LiftControlBox").position.y, 0.01f, "▼ 高度");
+                Assert.AreEqual(0.40f, body.size.z, 0.01f, "盒寬 0.40（配合放大的按鈕）");
+                foreach (var n in new[] { "Btn_Up", "Btn_Down" }) Assert.GreaterOrEqual(Find(scene, n, "LiftControlBox").GetComponent<Collider>().bounds.size.y, 0.06f, n + " 碰撞框至少 6 cm（射線好指）");
                 Assert.That(Find(scene, "PanIndicator", "LiftControlBox").position.y, Is.InRange(1.40f, 1.55f), "弓位燈在第 23 項範圍（1.40～1.55）");
                 var eye = Find(scene, "StationAnchor_tp.platform.lift").position + Vector3.up * PantographSim.Data.PostureDef.Load().standEye;
                 var mech = Object.FindObjectsOfType<PantographSim.Parts.Mechanism.PantographMechanism>(true).First(m => m.gameObject.scene == scene);

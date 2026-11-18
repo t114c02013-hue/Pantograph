@@ -1,4 +1,4 @@
-"""gen_depot_props.py v1.1（資深建模師 A，11-16：RA-30 升降操作盒加高到 0.60 m、燈留面板上；更正正面方向說明為 −Z）
+"""gen_depot_props.py v1.2（11-18 terry：升降盒 ▲▼ 按鈕放大到約 6.6 cm、黃色護圈加強對比，盒寬與弓位燈等比例放大；v1.1：RA-30 升降操作盒加高到 0.60 m、燈留面板上；更正正面方向說明為 −Z）
 產生平台設備與外接電源的 FBX：LiftControlBox、IsolationStatusLight、LotoBoard、PlatformShelf、
 ShorePowerBox、ShorePlug、ShoreSocket（terry 2026-11-16 預覽 01–07 通過）。
 材質只用 GeneratedModelTests 的固定名稱（Paint／Dark／Metal／Glass），UV 指到 Palette.png 色格；
@@ -104,28 +104,28 @@ def tris():
             n += sum(len(p.vertices)-2 for p in o.data.polygons)
     return n
 
-# ---------- 1. 升降操作盒（LiftControlBox 0.08 深 × 0.32 寬 × 0.60 高；RA-30 由 0.36 加高）----------
+# ---------- 1. 升降操作盒（LiftControlBox 0.08 深 × 0.40 寬 × 0.60 高；RA-30 由 0.36 加高；11-18 terry 按鈕放大、盒寬 0.32→0.40）----------
 def lift_box():
     root = empty('LiftControlBox', (0,0,0))
-    W, D, H = 0.32, 0.08, 0.60   # RA-30：加高（原 0.36），按鈕不動，燈往上
+    W, D, H = 0.40, 0.08, 0.60   # RA-30：加高（原 0.36）；11-18：按鈕放大，盒寬 0.32→0.40 配合
     box('Body', (W, D, H), (0, 0, H/2), 'Grey', root, bevel=0.008)
     box('FrontCover', (W-0.02, 0.006, H-0.02), (0, -D/2-0.003, H/2), 'Grey', root, bevel=0.003)
     for i,(x,z) in enumerate([(-1,-1),(1,-1),(1,1),(-1,1)],1):
         cyl(f'CoverScrew_{i}', 0.005, 0.004, (x*(W/2-0.02), -D/2-0.008, H/2+z*(H/2-0.02)), 'Metal', root, axis='Y', seg=8)
     # 燈 PanIndicator（上方）：燈座＋燈罩＋遮光罩
     lamp = empty('PanIndicator', (0, -D/2-0.006, H-0.06), root)
-    cyl('PanIndicator_Base', 0.024, 0.012, (0, -0.006, 0), 'DarkGrey', lamp, axis='Y', seg=20)
-    cyl('PanIndicator_Lens', 0.018, 0.016, (0, -0.020, 0), 'LensGreen', lamp, axis='Y', seg=20, r2=0.009)  # 圓頂燈罩，和按鈕區分
-    empty('Label_Lamp', (0.07, -D/2-0.007, H-0.06), root)
+    cyl('PanIndicator_Base', 0.034, 0.012, (0, -0.006, 0), 'DarkGrey', lamp, axis='Y', seg=20)
+    cyl('PanIndicator_Lens', 0.026, 0.020, (0, -0.022, 0), 'LensGreen', lamp, axis='Y', seg=20, r2=0.013)  # 圓頂燈罩，和按鈕區分（11-18 等比例放大）
+    empty('Label_Lamp', (0.10, -D/2-0.007, H-0.06), root)
     # ▲▼ 兩顆按鈕：護圈＋按鈕本體（樞軸在按鈕底面，局部 −Y 是按下）
-    for name, z, up in [('Up', 0.20, True), ('Down', 0.12, False)]:
-        cyl(f'Guard_{name}', 0.028, 0.008, (0, -D/2-0.010, z), 'DarkGrey', root, axis='Y', seg=20)
+    for name, z, up in [('Up', 0.30, True), ('Down', 0.18, False)]:   # 11-18：按鈕中心離盒底 0.30／0.18（站立手指高度約 1.22／1.10 m），中心距 0.12，護圈間留 2.8 cm 防誤按
+        cyl(f'Guard_{name}', 0.046, 0.008, (0, -D/2-0.010, z), 'Yellow', root, axis='Y', seg=20)   # 黃色護圈：和灰盒、黑按鈕對比明顯
         b = empty(f'Btn_{name}', (0, -D/2-0.006, z), root)
         b.rotation_euler = (math.radians(90), 0, 0)   # 軟體規格：局部 −Y 是按下 → Blender 局部 −Z 要朝盒內（世界 +Y）
         # 子物件直接用按鈕節點的局部座標：局部 +Z 朝外（學員），局部 −Z 朝盒內＝按下
-        cyl(f'Btn_{name}_Base', 0.020, 0.010, (0, 0, 0.009), 'Black', b, axis='Z', seg=20)
-        tri_prism(f'Btn_{name}_Cap', 0.026, 0.022, 0.008, (0, 0, 0.014), 'White', b, up=up, local_z=True)   # 凸起的 ▲▼（建模 B 建議）
-        empty(f'Label_{name}', (0.07, -D/2-0.007, z), root)
+        cyl(f'Btn_{name}_Base', 0.033, 0.012, (0, 0, 0.010), 'Black', b, axis='Z', seg=20)   # 按鈕 Ø66 mm（原 Ø40）
+        tri_prism(f'Btn_{name}_Cap', 0.044, 0.038, 0.010, (0, 0, 0.016), 'White', b, up=up, local_z=True)   # 凸起的 ▲▼（建模 B 建議；11-18 放大）
+        empty(f'Label_{name}', (0.10, -D/2-0.007, z), root)
     empty('Label_Title', (0, -D/2-0.007, H-0.015), root)
     # 黃色警示長條（字牌位置）
     box('WarnStrip', (W-0.04, 0.003, 0.035), (0, -D/2-0.0075, 0.045), 'Yellow', root)
