@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_LF_05_LowerToStand
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_LF_05_LowerToStand
   title: "\u964D\u5230\u53F0\u67B6"
   instruction: "\u964D\u5230\u53F0\u67B6"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -41,6 +42,10 @@ MonoBehaviour:
     condition: part.crane.drop_distance>=0.05&&part.crane.drop_distance<=0.15&&part.crane.still_s>=1
     standPointId: tp.platform.crane
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5C0D\u4F4D\u71C8\u4EAE\u7DA0\u5F8C\u6162\u6162\u653E\u4E0B"
     why: 
     targetId: env.panto_stand
@@ -48,6 +53,10 @@ MonoBehaviour:
     condition: part.pan_assy.state=OnStand
     standPointId: tp.platform.crane
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

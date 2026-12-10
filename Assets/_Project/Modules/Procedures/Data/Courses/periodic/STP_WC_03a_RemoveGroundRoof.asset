@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_WC_03a_RemoveGroundRoof
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_WC_03a_RemoveGroundRoof
   title: "\u8ECA\u9802\u62C6 #2 \u77ED\u63A5\u5730\u7DDA"
   instruction: "\u8ECA\u9802\u62C6 #2 \u77ED\u63A5\u5730\u7DDA"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -45,6 +46,10 @@ MonoBehaviour:
     condition: ip.roof.hv_cable_ground.clamped=false
     standPointId: tp.roof.base_e.n
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u9B06\u958B\u8ECA\u9AD4\u63A5\u5730\u5EA7\u7684\u593E\u5177"
     why: 
     targetId: ip.roof.carbody_ground
@@ -52,6 +57,10 @@ MonoBehaviour:
     condition: ip.roof.carbody_ground.clamped=false
     standPointId: tp.roof.base_w
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u628A\u77ED\u63A5\u5730\u7DDA\u639B\u56DE\u5B89\u5168\u5E36\u5DE5\u5177\u74B0"
     why: 
     targetId: "tool.safety_harness\uFF08\u5DE5\u5177\u74B0\uFF09"
@@ -59,6 +68,10 @@ MonoBehaviour:
     condition: tool.grounding_lead.carried
     standPointId: tp.roof.base_w
     subId: c
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5728\u63A5\u5730\u767B\u8A18\u6B04\u92B7\u865F #2"
     why: 
     targetId: env.work_order.ground_register
@@ -66,6 +79,10 @@ MonoBehaviour:
     condition: ground_register.2=cancelled
     standPointId: tp.roof.base_w
     subId: d
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

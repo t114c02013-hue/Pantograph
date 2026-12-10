@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_IN_01_RigOnStand
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_IN_01_RigOnStand
   title: "\u53F0\u67B6\u4E0A\u639B\u540A\u5E36"
   instruction: "\u53F0\u67B6\u4E0A\u639B\u540A\u5E36"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -51,6 +52,7 @@ MonoBehaviour:
     rid: 1000
   errors:
   - errorId: ERR_Sling_CutJudgedUsable
+    tutorialHintOnly: 0
     severity: 2
     what: "\u5272\u50B7\u7684\u540A\u5E36\u5224\u6210\u53EF\u7528\uFF08\u6216\u540A\u639B\u6307\u63EE\u6838\u5C0D\u6642\u5272\u50B7\u540A\u5E36\u9084\u5728\u540A\u6881\u4E0A\uFF09\u3002"
     why: "\u5272\u50B7\u7684\u540A\u5E36\u540A\u91CD\u6642\u6703\u65B7\uFF0C\u96C6\u96FB\u5F13\u6574\u7D44\u6389\u4E0B\u4F86\u3002"
@@ -72,6 +74,7 @@ MonoBehaviour:
     oncePerRun: 0
     inputMode: 
   - errorId: ERR_Sling_FalseReject
+    tutorialHintOnly: 0
     severity: 0
     what: "\u6C92\u6709\u7834\u640D\u7684\u540A\u5E36\u5224\u6210\u4E0D\u53EF\u7528\u3002"
     why: "\u597D\u7684\u540A\u5E36\u88AB\u505C\u7528\uFF0C\u8981\u591A\u63DB\u4E00\u6B21\u540A\u5E36\uFF0C\u4F5C\u696D\u62D6\u6642\u9593\u3002"
@@ -92,6 +95,7 @@ MonoBehaviour:
     oncePerRun: 0
     inputMode: 
   - errorId: ERR_Sling_NoReport
+    tutorialHintOnly: 0
     severity: 1
     what: "\u540A\u5E36\u5272\u50B7\u505C\u7528\u5F8C\u6C92\u6709\u56DE\u5831\u4F5C\u696D\u8CA0\u8CAC\u4EBA\u5C31\u62FF\u5099\u7528\u540A\u5E36\u3002"
     why: "\u4F5C\u696D\u8CA0\u8CAC\u4EBA\u4E0D\u77E5\u9053\u540A\u5177\u6709\u554F\u984C\uFF0C\u6C92\u8FA6\u6CD5\u5B89\u6392\u67E5\u770B\u8207\u5F8C\u7E8C\u8655\u7406\u3002"
@@ -112,6 +116,7 @@ MonoBehaviour:
     oncePerRun: 0
     inputMode: 
   - errorId: ERR_Sling_CutReturnedToRack
+    tutorialHintOnly: 0
     severity: 1
     what: "\u5272\u50B7\u7684\u540A\u5E36\u653E\u56DE\u540A\u5177\u67B6\u3002"
     why: "\u4E0B\u4E00\u500B\u4EBA\u6703\u62FF\u5230\u5272\u50B7\u7684\u540A\u5E36\u4F86\u7528\u3002"
@@ -132,6 +137,7 @@ MonoBehaviour:
     oncePerRun: 0
     inputMode: 
   - errorId: ERR_Sling_TouchWithoutEStop
+    tutorialHintOnly: 0
     severity: 1
     what: "\u78B0\u540A\u5177\u6642\u9059\u63A7\u5668\u7684\u7DCA\u6025\u505C\u6B62\u6C92\u6309\u4E0B\u3002"
     why: "\u540A\u9264\u53EF\u80FD\u88AB\u8AA4\u6309\u800C\u7A81\u7136\u79FB\u52D5\uFF0C\u593E\u5230\u624B\u6216\u649E\u5230\u982D\u3002"
@@ -196,7 +202,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: a0
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u6309\u4E0B\u9059\u63A7\u5668\u7684\u7DCA\u6025\u505C\u6B62"
     why: 
     targetId: "env.crane_pendant\uFF08Btn_EStop\uFF09"
@@ -205,7 +213,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: a1
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u67E5\u770B\u540A\u5E36 1\uFF0C\u5224\u53EF\u7528\u6216\u4E0D\u53EF\u7528"
     why: 
     targetId: env.sling_1
@@ -214,7 +224,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: a21
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u67E5\u770B\u540A\u5E36 4\uFF0C\u5224\u53EF\u7528\u6216\u4E0D\u53EF\u7528"
     why: 
     targetId: env.sling_4
@@ -223,7 +235,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: a24
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u67E5\u770B\u540A\u5E36 2\uFF0C\u5224\u53EF\u7528\u6216\u4E0D\u53EF\u7528"
     why: 
     targetId: env.sling_2
@@ -232,7 +246,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: a22
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u67E5\u770B\u540A\u5E36 3\uFF0C\u5224\u53EF\u7528\u6216\u4E0D\u53EF\u7528"
     why: 
     targetId: env.sling_3
@@ -241,7 +257,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: a23
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u5F9E\u540A\u6881\u53D6\u4E0B\u5272\u50B7\u540A\u5E36\uFF0C\u639B\u4E0A\u505C\u7528\u724C\uFF0C\u653E\u9032\u505C\u7528\u7BB1"
     why: 
     targetId: "ip.sling_1.top_eye;ip.sling_1.tag;env.sling_reject_bin\uFF08\u7BB1\u53E3
@@ -251,7 +269,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s1i1
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=1
+    optional: 0
   - text: "\u5F9E\u540A\u6881\u53D6\u4E0B\u5272\u50B7\u540A\u5E36\uFF0C\u639B\u4E0A\u505C\u7528\u724C\uFF0C\u653E\u9032\u505C\u7528\u7BB1"
     why: 
     targetId: "ip.sling_2.top_eye;ip.sling_2.tag;env.sling_reject_bin\uFF08\u7BB1\u53E3
@@ -261,7 +281,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s1i2
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=2
+    optional: 0
   - text: "\u5F9E\u540A\u6881\u53D6\u4E0B\u5272\u50B7\u540A\u5E36\uFF0C\u639B\u4E0A\u505C\u7528\u724C\uFF0C\u653E\u9032\u505C\u7528\u7BB1"
     why: 
     targetId: "ip.sling_3.top_eye;ip.sling_3.tag;env.sling_reject_bin\uFF08\u7BB1\u53E3
@@ -271,7 +293,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s1i3
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=3
+    optional: 0
   - text: "\u5F9E\u540A\u6881\u53D6\u4E0B\u5272\u50B7\u540A\u5E36\uFF0C\u639B\u4E0A\u505C\u7528\u724C\uFF0C\u653E\u9032\u505C\u7528\u7BB1"
     why: 
     targetId: "ip.sling_4.top_eye;ip.sling_4.tag;env.sling_reject_bin\uFF08\u7BB1\u53E3
@@ -281,7 +305,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s1i4
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=4
+    optional: 0
   - text: "\u56DE\u5831\u4F5C\u696D\u8CA0\u8CAC\u4EBA\uFF1A\u540A\u5E36\u5272\u50B7\u505C\u7528"
     why: 
     targetId: npc.work_leader
@@ -290,7 +316,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s2i1
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=1
+    optional: 0
   - text: "\u56DE\u5831\u4F5C\u696D\u8CA0\u8CAC\u4EBA\uFF1A\u540A\u5E36\u5272\u50B7\u505C\u7528"
     why: 
     targetId: npc.work_leader
@@ -299,7 +327,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s2i2
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=2
+    optional: 0
   - text: "\u56DE\u5831\u4F5C\u696D\u8CA0\u8CAC\u4EBA\uFF1A\u540A\u5E36\u5272\u50B7\u505C\u7528"
     why: 
     targetId: npc.work_leader
@@ -308,7 +338,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s2i3
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=3
+    optional: 0
   - text: "\u56DE\u5831\u4F5C\u696D\u8CA0\u8CAC\u4EBA\uFF1A\u540A\u5E36\u5272\u50B7\u505C\u7528"
     why: 
     targetId: npc.work_leader
@@ -317,7 +349,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s2i4
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=4
+    optional: 0
   - text: "\u5230\u540A\u5177\u67B6\u62FF\u5099\u7528\u540A\u5E36\uFF0C\u67E5\u770B\u6A19\u7C64\u548C\u7834\u640D"
     why: 
     targetId: env.rigging_rack;env.sling_spare
@@ -326,7 +360,9 @@ MonoBehaviour:
     standPointId: tp.platform.crane
     subId: s3
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN
+    optional: 0
   - text: "\u628A\u5099\u7528\u540A\u5E36\u639B\u5230\u540A\u6881\u539F\u672C\u90A3\u4E00\u865F\u7684\u4F4D\u7F6E"
     why: 
     targetId: ip.lifting_beam.eye_1
@@ -335,7 +371,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s4i1
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=1
+    optional: 0
   - text: "\u628A\u5099\u7528\u540A\u5E36\u639B\u5230\u540A\u6881\u539F\u672C\u90A3\u4E00\u865F\u7684\u4F4D\u7F6E"
     why: 
     targetId: ip.lifting_beam.eye_2
@@ -344,7 +382,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s4i2
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=2
+    optional: 0
   - text: "\u628A\u5099\u7528\u540A\u5E36\u639B\u5230\u540A\u6881\u539F\u672C\u90A3\u4E00\u865F\u7684\u4F4D\u7F6E"
     why: 
     targetId: ip.lifting_beam.eye_3
@@ -353,7 +393,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: s4i3
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=3
+    optional: 0
   - text: "\u628A\u5099\u7528\u540A\u5E36\u639B\u5230\u540A\u6881\u539F\u672C\u90A3\u4E00\u865F\u7684\u4F4D\u7F6E"
     why: 
     targetId: ip.lifting_beam.eye_4
@@ -362,7 +404,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_w
     subId: s4i4
     textDesktop: 
+    hint: 
     when: fault.sling_cut&&fault.sling_cut.where=IN&&fault.sling_cut.index=4
+    optional: 0
   - text: "\u89E3\u9664\u7DCA\u6025\u505C\u6B62"
     why: 
     targetId: "env.crane_pendant\uFF08Btn_EStop\uFF09"
@@ -371,7 +415,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: a3
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u628A\u540A\u6881\u5347\u5230\u4E0A\u9650"
     why: 
     targetId: env.crane_pendant
@@ -380,7 +426,9 @@ MonoBehaviour:
     standPointId: tp.stand.rig_e
     subId: a4
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u6309\u4F4F\u6309\u9375\uFF0C\u628A\u540A\u9264\u79FB\u5230\u53F0\u67B6\u4E0A\u65B9\u4E26\u964D\u4E0B"
     why: 
     targetId: env.crane_pendant
@@ -389,7 +437,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: a
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u628A\u540A\u5E36 1 \u639B\u4E0A\u540A\u8033 1"
     why: 
     targetId: ip.pan_assy.lift_point_1
@@ -398,7 +448,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: b1
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u628A\u540A\u5E36 2 \u639B\u4E0A\u540A\u8033 2"
     why: 
     targetId: ip.pan_assy.lift_point_2
@@ -407,7 +459,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: b2
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u628A\u540A\u5E36 3 \u639B\u4E0A\u540A\u8033 3"
     why: 
     targetId: ip.pan_assy.lift_point_3
@@ -416,7 +470,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: b3
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u628A\u540A\u5E36 4 \u639B\u4E0A\u540A\u8033 4"
     why: 
     targetId: ip.pan_assy.lift_point_4
@@ -425,7 +481,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: b4
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u89E3\u958B\u53F0\u67B6\u593E\u5177 1"
     why: 
     targetId: env.panto_stand.clamp_1
@@ -434,7 +492,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: c1
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u89E3\u958B\u53F0\u67B6\u593E\u5177 2"
     why: 
     targetId: env.panto_stand.clamp_2
@@ -443,7 +503,9 @@ MonoBehaviour:
     standPointId: tp.stand.w
     subId: c2
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   - text: "\u8ACB\u540A\u639B\u6307\u63EE\u78BA\u8A8D\uFF0C\u653E\u884C\u8A66\u540A"
     why: 
     targetId: npc.rigging_lead
@@ -452,7 +514,9 @@ MonoBehaviour:
     standPointId: tp.platform.crane
     subId: d
     textDesktop: 
+    hint: 
     when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

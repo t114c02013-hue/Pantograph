@@ -341,7 +341,7 @@ namespace PantographSim.Editor.XR
             go.transform.SetParent(parent, false);
             go.transform.localPosition = new Vector3(hand == "LeftHand" ? -0.2f : 0.2f, 1.1f, 0.3f);
             ctrl = go.AddComponent<ActionBasedController>();
-            string map = hand == "LeftHand" ? "XRI LeftHand" : "XRI RightHand";
+            string map = hand == "LeftHand" ? "XRI Left" : "XRI Right";   // XRI 3.x Starter Assets 的動作組改名（2.6.5 是 XRI LeftHand／RightHand；控制器綁定相同）
             string dev = $"<XRController>{{{hand}}}";
             ctrl.positionAction = Prop(starter, map + "/Position", Action("Position", "Vector3", dev + "/devicePosition"));
             ctrl.rotationAction = Prop(starter, map + "/Rotation", Action("Rotation", "Quaternion", dev + "/deviceRotation"));

@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_WC_04_Unlock
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_WC_04_Unlock
   title: "\u89E3\u9396\u3001\u6062\u5FA9\uFF08\u9810\u8A2D\u5B8C\u6210\uFF09"
   instruction: "\u7531\u4E0A\u9396\u8005\u672C\u4EBA\u89E3\u9396\u3001\u6062\u5FA9\u96FB\u6E90\uFF0C\u4E26\u5728\u4F5C\u696D\u55AE\u7C3D\u540D\u3002\u672C\u5207\u7247\u5DF2\u9810\u5148\u5B8C\u6210\u3002"
+  instructionXR: 
   toolHint: "\u4E0A\u9396\u639B\u724C\u7D44"
   targetHint: "\u4E3B\u65B7\u8DEF\u5668\u3001\u5347\u5F13\u958B\u95DC"
   targetIds:
@@ -22,9 +23,10 @@ MonoBehaviour:
   - ip.cab.raise_switch
   requiredToolId: tool.lockout_tag
   completion:
-    rid: 8951035158582526008
+    rid: 1000
   errors:
   - errorId: ERR_WC04_NotSigned
+    tutorialHintOnly: 0
     severity: 0
     what: "\u89E3\u9396\u5F8C\u6C92\u6709\u5728\u4F5C\u696D\u55AE\u7C3D\u540D\u3002"
     why: "\u6C92\u6709\u7D00\u9304\u5C31\u7121\u6CD5\u8FFD\u8E64\u8AB0\u5728\u4EC0\u9EBC\u6642\u5019\u6062\u5FA9\u9001\u96FB\u3002"
@@ -40,6 +42,9 @@ MonoBehaviour:
     expected: 
     count: 0
     blocks: 0
+    severityBeforeK3: 
+    oncePerRun: 0
+    inputMode: 
   hints:
     text: 
     why: 
@@ -62,7 +67,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 8951035158582526008
+    - rid: 1000
       type: {class: ChecklistAll, ns: PantographSim.Data, asm: PantographSim.Data}
       data:
         keys: []

@@ -9,8 +9,8 @@ using UnityEngine;
 namespace PantographSim.Editor
 {
     /// <summary>
-    /// VR（Meta Quest 3S，OpenXR）需要的套件安裝：XR Plugin Management、OpenXR、Input System、XR Interaction Toolkit 2.6.x。
-    /// 版本固定（Unity 2022.3 可用、XRI 停在 2.6.x 系列），一次加入（AddAndRemove，避免中途重新編譯把安裝清單弄丟）。
+    /// VR（Meta Quest 3S，OpenXR）需要的套件安裝：XR Plugin Management、OpenXR、Input System、XR Interaction Toolkit 3.3.x（Unity 6000.3 強制 3.x）。
+    /// 版本固定（Unity 6000.3.5f2 開專案時自動選定的版本），一次加入（AddAndRemove，避免中途重新編譯把安裝清單弄丟）。
     /// 安裝前先把 Active Input Handling 設成 Both（新舊輸入系統並用：XRI 用新的，現有鍵盤滑鼠程式用舊的），
     /// 這樣 Input System 套件不會跳出「要不要重新啟動」的對話框；設定在下次重新啟動 Unity 時生效。
     /// 觸發：建立 Logs/install-xr.request，或選單 PantographSim/XR/Install VR Packages。結果寫到 Logs/install-xr.txt。
@@ -23,9 +23,9 @@ namespace PantographSim.Editor
         public static readonly string[] Packages =
         {
             "com.unity.xr.management@4.5.3",
-            "com.unity.xr.openxr@1.14.3",
-            "com.unity.inputsystem@1.11.2",
-            "com.unity.xr.interaction.toolkit@2.6.5",
+            "com.unity.xr.openxr@1.16.1",
+            "com.unity.inputsystem@1.17.0",
+            "com.unity.xr.interaction.toolkit@3.3.1",
         };
 
         static AddAndRemoveRequest current;

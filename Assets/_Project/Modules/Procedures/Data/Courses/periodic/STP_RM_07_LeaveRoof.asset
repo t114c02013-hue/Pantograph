@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_RM_07_LeaveRoof
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_RM_07_LeaveRoof
   title: "\u6240\u6709\u4EBA\u96E2\u958B\u8ECA\u9802"
   instruction: "\u6240\u6709\u4EBA\u96E2\u958B\u8ECA\u9802"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -43,6 +44,10 @@ MonoBehaviour:
     condition: harness.roof&&harness.platform
     standPointId: tp.platform.anchor
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u89E3\u958B\u8ECA\u9802\u639B\u9EDE"
     why: 
     targetId: ip.roof.anchor
@@ -50,6 +55,10 @@ MonoBehaviour:
     condition: harness.platform&&harness.roof=false&&player.zone=platform
     standPointId: tp.platform.anchor
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u89E3\u958B\u639B\u9264\uFF0C\u6536\u5230\u80F8\u524D\u6263\u74B0"
     why: 
     targetId: "tool.safety_harness\uFF08\u80F8\u524D\u6263\u74B0\uFF09"
@@ -57,6 +66,10 @@ MonoBehaviour:
     condition: harness.hooks_stowed&&rack.slot_4=in_use
     standPointId: tp.platform.anchor
     subId: c
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

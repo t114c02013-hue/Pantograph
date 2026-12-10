@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_RT_01_CraneStow
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_RT_01_CraneStow
   title: "\u5929\u8ECA\u6B78\u4F4D"
   instruction: "\u5929\u8ECA\u6B78\u4F4D"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -40,6 +41,10 @@ MonoBehaviour:
     condition: part.crane.hook.parked
     standPointId: tp.platform.crane
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u95DC\u9059\u63A7\u5668\u96FB\u6E90\u9470\u5319\uFF0C\u628A\u9059\u63A7\u5668\u639B\u56DE\u639B\u5EA7"
     why: 
     targetId: "env.crane_pendant\uFF08Key_Power\uFF09;env.crane_pendant\uFF08PendantDock\uFF09"
@@ -47,6 +52,10 @@ MonoBehaviour:
     condition: ctrl.crane.power=false&&env.crane_pendant.state=Docked
     standPointId: tp.platform.crane
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_SI_03_CylinderPowerOff
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_SI_03_CylinderPowerOff
   title: "\u65B7\u958B\u96FB\u52D5\u7F38\u63A7\u5236\u96FB\u6E90"
   instruction: "\u628A\u5347\u5F13\u6C23\u7F38\u96FB\u6E90\u5207 OFF\uFF0C\u6309\u4E00\u6B21\u5347\u5F13\u9215\u78BA\u8A8D\u5F13\u9AD4\u4E0D\u6703\u52D5\u3002\u672C\u5207\u7247\u5DF2\u9810\u5148\u5B8C\u6210\u3002"
+  instructionXR: 
   toolHint: 
   targetHint: "\u63A7\u5236\u76E4 \u2192 \u5347\u5F13\u6C23\u7F38\u96FB\u6E90"
   targetIds:
@@ -24,6 +25,7 @@ MonoBehaviour:
     rid: 1000
   errors:
   - errorId: ERR_SI03_PowerOn
+    tutorialHintOnly: 0
     severity: 2
     what: "\u5347\u5F13\u6C23\u7F38\u96FB\u6E90\u6C92\u6709\u5207\u65B7\u3002"
     why: "\u6B98\u58D3\u6216\u8AA4\u64CD\u4F5C\u6703\u8B93\u5F13\u9AD4\u7A81\u7136\u5347\u8D77\uFF0C\u593E\u50B7\u624B\u6216\u628A\u4EBA\u9802\u8D77\u3002"
@@ -62,6 +64,7 @@ MonoBehaviour:
     textDesktop: 
     hint: "\u96FB\u52D5\u7F38\u662F\u63A8\u52D5\u5F13\u5347\u8D77\u7684\u88DD\u7F6E\uFF0C\u96FB\u6E90\u958B\u95DC\u5728\u63A7\u5236\u76E4\u4E0A\u3002\u5207\u6389\u5B83\uFF0C\u5F13\u5C31\u4E0D\u6703\u88AB\u610F\u5916\u5347\u8D77\u3002"
     when: 
+    optional: 0
   - text: "\u6309\u5347\u5F13\u9215\u78BA\u8A8D\u5F13\u982D\u4E0D\u52D5"
     why: 
     targetId: ip.cab.raise_button
@@ -72,6 +75,7 @@ MonoBehaviour:
     textDesktop: 
     hint: "\u6309\u4E00\u4E0B\u5347\u5F13\u9215\uFF0C\u5F13\u982D\u61C9\u8A72\u5B8C\u5168\u4E0D\u52D5\u3002\u7528\u4F86\u78BA\u8A8D\u96FB\u6E90\u771F\u7684\u5207\u65B7\u4E86\u3002"
     when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

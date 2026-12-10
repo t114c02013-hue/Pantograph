@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_WC_02_LeaveRoof
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_WC_02_LeaveRoof
   title: "\u4E0B\u8ECA\u9802"
   instruction: "\u5B89\u5168\u5E36\u6539\u6263\u56DE\u5E73\u53F0\u639B\u9EDE\u5F8C\u4E0B\u8ECA\u9802\u3002\u672C\u5207\u7247\u5DF2\u9810\u5148\u5B8C\u6210\u3002"
+  instructionXR: 
   toolHint: "\u5B89\u5168\u5E36"
   targetHint: "\u5E73\u53F0\u639B\u9EDE"
   targetIds:
@@ -24,6 +25,7 @@ MonoBehaviour:
     rid: 1000
   errors:
   - errorId: ERR_WC02_Unhooked
+    tutorialHintOnly: 0
     severity: 2
     what: "\u6539\u6263\u6642\u5148\u89E3\u5F8C\u6263\u3002"
     why: "\u4E2D\u9593\u5B8C\u5168\u6C92\u6709\u4FDD\u8B77\uFF0C\u5931\u8DB3\u5C31\u6703\u589C\u843D\u3002"
@@ -64,6 +66,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   - text: "\u89E3\u958B\u8ECA\u9802\u639B\u9EDE"
     why: 
     targetId: ip.roof.anchor
@@ -74,6 +77,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   - text: "\u89E3\u958B\u639B\u9264\uFF0C\u6536\u5230\u80F8\u524D\u6263\u74B0"
     why: 
     targetId: "tool.safety_harness\uFF08\u80F8\u524D\u6263\u74B0\uFF09"
@@ -84,6 +88,7 @@ MonoBehaviour:
     textDesktop: 
     hint: "\u80F8\u524D\u6263\u74B0\u5728\u5B89\u5168\u5E36\u6B63\u9762\u3002\u639B\u9264\u6536\u597D\uFF0C\u8D70\u8DEF\u6642\u624D\u4E0D\u6703\u52FE\u5230\u6771\u897F\u3002"
     when: 
+    optional: 0
   - text: "\u628A\u77ED\u63A5\u5730\u7DDA\u639B\u56DE\u5DE5\u5177\u67B6"
     why: 
     targetId: env.tool_rack.slot_12
@@ -94,6 +99,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

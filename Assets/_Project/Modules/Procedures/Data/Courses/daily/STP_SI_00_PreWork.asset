@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_SI_00_PreWork
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_SI_00_PreWork
   title: "\u958B\u5DE5\u6E96\u5099"
   instruction: "\u958B\u5DE5\u6E96\u5099"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -53,6 +54,7 @@ MonoBehaviour:
     textDesktop: 
     hint: "3 \u9805\u662F\u505C\u653E\u715E\u8ECA\u3001\u6B62\u8F2A\u5668\u548C\u300C\u6AA2\u4FEE\u4E2D\u30FB\u7981\u6B62\u52D5\u8ECA\u300D\u724C\uFF0C\u5728\u4F5C\u696D\u55AE\u9010\u9805\u52FE\u9078\u3002\u5148\u78BA\u5B9A\u8ECA\u5B50\u4E0D\u6703\u88AB\u79FB\u52D5\uFF0C\u624D\u80FD\u958B\u59CB\u4F5C\u696D\u3002"
     when: 
+    optional: 0
   - text: "\u78BA\u8A8D\u4F5C\u696D\u8A31\u53EF\u55AE"
     why: 
     targetId: env.work_order.permit
@@ -63,6 +65,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   - text: "\u958B\u5DE5\u524D\u6703\u8B70\uFF1A\u52FE 5 \u9805\u5371\u5BB3\u4E26\u7C3D\u540D"
     why: 
     targetId: env.work_order.tbm
@@ -74,6 +77,7 @@ MonoBehaviour:
     hint: "\u5728\u4F5C\u696D\u55AE\u52FE\u9AD8\u58D3\u3001\u9AD8\u8655\u589C\u843D\u3001\u540A\u639B\u3001\u593E\u624B\u3001\u589C\u7269
       5 \u9805\u3002\u958B\u5DE5\u524D\u8B93\u6BCF\u500B\u4EBA\u77E5\u9053\u4ECA\u5929\u7684\u5371\u96AA\u5728\u54EA\u88E1\u3002"
     when: 
+    optional: 0
   - text: "\u7A7F\u6234\u9632\u8B77\u5177\u4E26\u505A\u7D55\u7DE3\u624B\u5957\u5145\u6C23\u6AA2\u67E5"
     why: 
     targetId: env.ppe_station
@@ -84,6 +88,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   - text: "\u67E5\u770B\u91CF\u5177\u6821\u6B63\u6A19\u7C64\u4E26\u52FE\u9078"
     why: 
     targetId: env.work_order.calibration_check
@@ -94,6 +99,7 @@ MonoBehaviour:
     textDesktop: 
     hint: "\u770B\u5361\u5C3A\u548C\u626D\u529B\u6273\u624B\u4E0A\u7684\u6821\u6B63\u6A19\u7C64\u65E5\u671F\u3002\u904E\u671F\u7684\u91CF\u5177\u91CF\u51FA\u4F86\u4E0D\u6E96\u3002"
     when: 
+    optional: 0
   - text: "\u5230\u5DE5\u5177\u67B6\u9818\u53D6\u500B\u4EBA\u4E0A\u9396\u5305\uFF0C\u639B\u5728\u8170\u9593"
     why: 
     targetId: env.tool_rack.slot_1;env.waist_pouch
@@ -104,6 +110,7 @@ MonoBehaviour:
     textDesktop: 
     hint: 
     when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

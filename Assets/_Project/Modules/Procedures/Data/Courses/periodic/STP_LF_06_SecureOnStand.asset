@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_LF_06_SecureOnStand
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_LF_06_SecureOnStand
   title: "\u53F0\u67B6\u56FA\u5B9A\u4E26\u5378\u540A\u5E36"
   instruction: "\u53F0\u67B6\u56FA\u5B9A\u4E26\u5378\u540A\u5E36"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -51,6 +52,10 @@ MonoBehaviour:
     condition: env.panto_stand.clamp_1.state=Locked
     standPointId: tp.stand.w
     subId: a1
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u9396\u4E0A\u53F0\u67B6\u593E\u5177 2"
     why: 
     targetId: env.panto_stand.clamp_2
@@ -58,6 +63,10 @@ MonoBehaviour:
     condition: env.panto_stand.clamp_2.state=Locked
     standPointId: tp.stand.w
     subId: a2
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5F9E\u540A\u8033 1 \u5378\u4E0B\u540A\u5E36"
     why: 
     targetId: ip.pan_assy.lift_point_1
@@ -65,6 +74,10 @@ MonoBehaviour:
     condition: ip.pan_assy.lift_point_1.state=Free
     standPointId: tp.stand.w
     subId: b1
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5F9E\u540A\u8033 2 \u5378\u4E0B\u540A\u5E36"
     why: 
     targetId: ip.pan_assy.lift_point_2
@@ -72,6 +85,10 @@ MonoBehaviour:
     condition: ip.pan_assy.lift_point_2.state=Free
     standPointId: tp.stand.w
     subId: b2
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5F9E\u540A\u8033 3 \u5378\u4E0B\u540A\u5E36"
     why: 
     targetId: ip.pan_assy.lift_point_3
@@ -79,6 +96,10 @@ MonoBehaviour:
     condition: ip.pan_assy.lift_point_3.state=Free
     standPointId: tp.stand.w
     subId: b3
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5F9E\u540A\u8033 4 \u5378\u4E0B\u540A\u5E36"
     why: 
     targetId: ip.pan_assy.lift_point_4
@@ -86,6 +107,10 @@ MonoBehaviour:
     condition: ip.pan_assy.lift_point_4.state=Free
     standPointId: tp.stand.w
     subId: b4
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u6309\u4F4F\u4E0A\u5347\uFF0C\u628A\u540A\u9264\u79FB\u958B"
     why: 
     targetId: env.crane_pendant
@@ -93,6 +118,10 @@ MonoBehaviour:
     condition: part.crane.beam_above_pan_m>=1.0
     standPointId: tp.stand.w
     subId: c
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

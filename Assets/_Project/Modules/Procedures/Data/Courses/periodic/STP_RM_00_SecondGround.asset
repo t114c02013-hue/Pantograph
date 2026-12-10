@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_RM_00_SecondGround
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_RM_00_SecondGround
   title: "\u639B\u77ED\u63A5\u5730\u7DDA"
   instruction: "\u639B\u77ED\u63A5\u5730\u7DDA"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -44,6 +45,10 @@ MonoBehaviour:
     condition: ip.roof.carbody_ground.clamped
     standPointId: tp.roof.base_w
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u63DB\u5230 +X \u9EDE\uFF0C\u7528\u77ED\u7D55\u7DE3\u687F\u639B\u4E0A\u96FB\u7E9C\u7AEF\u5B50"
     why: 
     targetId: ip.roof.hv_cable_ground
@@ -51,6 +56,10 @@ MonoBehaviour:
     condition: ip.roof.hv_cable_ground.clamped
     standPointId: tp.roof.base_e.n
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5728 +X \u9EDE\u62C9\u4E00\u4E0B\u63A5\u5730\u7DDA\u78BA\u8A8D"
     why: 
     targetId: ip.roof.hv_cable_ground
@@ -58,6 +67,10 @@ MonoBehaviour:
     condition: ip.roof.hv_cable_ground.pull_tested
     standPointId: tp.roof.base_e.n
     subId: c
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5728\u63A5\u5730\u767B\u8A18\u6B04\u767B\u8A18 #2 \u77ED\u63A5\u5730\u7DDA"
     why: 
     targetId: env.work_order.ground_register
@@ -65,6 +78,10 @@ MonoBehaviour:
     condition: ground_register.2=registered
     standPointId: tp.roof.base_e.n
     subId: d
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []

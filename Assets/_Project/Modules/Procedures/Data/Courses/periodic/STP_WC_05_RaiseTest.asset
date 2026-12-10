@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba5920db9fb39434dadca23eafa525e9, type: 3}
   m_Name: STP_WC_05_RaiseTest
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PantographSim.Data::PantographSim.Data.StepDefinition
   stepId: STP_WC_05_RaiseTest
   title: "\u5347\u5F13\u8A66\u9A57"
   instruction: "\u5347\u5F13\u8A66\u9A57"
+  instructionXR: 
   toolHint: 
   targetHint: 
   targetIds:
@@ -47,6 +48,10 @@ MonoBehaviour:
     condition: part.crane.hook.inspected&&part.pan_assy.inspected
     standPointId: tp.platform.lift
     subId: a
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u6309\u4F4F \u25B2 \u5347\u5230\u9802\uFF08\u7D04 15 s\uFF09"
     why: 
     targetId: ui.lift_controller
@@ -54,6 +59,10 @@ MonoBehaviour:
     condition: part.pan_head.pose=Raised
     standPointId: tp.platform.lift
     subId: b
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u78BA\u8A8D\u5F13\u4F4D\u6307\u793A\u71C8 = \u5347\u5F13"
     why: 
     targetId: ip.cab.pan_indicator
@@ -61,6 +70,10 @@ MonoBehaviour:
     condition: "ip.cab.pan_indicator.checked&&ip.cab.pan_indicator.shows=\u5347\u5F13"
     standPointId: tp.platform.lift
     subId: c
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u6309\u4F4F \u25BC \u964D\u56DE\u7DA0\u6846"
     why: 
     targetId: ui.lift_controller
@@ -68,6 +81,10 @@ MonoBehaviour:
     condition: part.pan_head.lower_distance_cm<=part.pan_head.lower_tolerance_cm
     standPointId: tp.platform.lift
     subId: d
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   - text: "\u5728\u4F5C\u696D\u55AE\u7C3D\u540D\u5B8C\u5DE5"
     why: 
     targetId: env.work_order.sign_end
@@ -75,6 +92,10 @@ MonoBehaviour:
     condition: workorder.sign_end
     standPointId: tp.platform.lift
     subId: e
+    textDesktop: 
+    hint: 
+    when: 
+    optional: 0
   presetDone: 0
   side: 
   presetStates: []
