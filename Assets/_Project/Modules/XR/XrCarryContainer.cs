@@ -67,7 +67,7 @@ namespace PantographSim.XR
             string where = s == null ? "" : $"{s.Get("xr.point")}|{s.GetFloat("xr.recenter", -1f)}|{swap}";
             if (where != placedFor)
             {
-                if (bagGrab != null && bagGrab.isSelected) bagGrab.interactionManager.CancelInteractableSelection((IXRSelectInteractable)bagGrab);   // 抓著傳送：先放開（會觸發 Dropped，所以排在重設前）
+                if (bagGrab != null && bagGrab.isSelected) bagGrab.interactionManager.CancelInteractableSelection((UnityEngine.XR.Interaction.Toolkit.Interactables.IXRSelectInteractable)bagGrab);   // 抓著傳送：先放開（會觸發 Dropped，所以排在重設前）
                 placedFor = where; settleFrames = SettleFrames; dropped = false;
             }
             if (posture == null) posture = PostureDef.Load();
@@ -117,7 +117,7 @@ namespace PantographSim.XR
             var rb = go.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.useGravity = false;
             var grab = go.AddComponent<LeftHandOnlyGrab>();
             grab.hand = rig.LeftHand;
-            grab.movementType = XRBaseInteractable.MovementType.Kinematic;
+            grab.movementType = UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.MovementType.Kinematic;
             grab.throwOnDetach = false;
             grab.useDynamicAttach = true;
             grab.interactionLayers = InteractionLayerMask.GetMask(XrPanels.HandleLayerName);
@@ -130,7 +130,7 @@ namespace PantographSim.XR
                 grabOffset = Quaternion.Inverse(yawOnly) * (container.position - grab.transform.position);
                 grabRot = Quaternion.Inverse(yawOnly) * container.rotation;
                 var p = pouch != null ? pouch : (pouch = ToolPouchDef.Load());
-                if (a.interactorObject is XRBaseControllerInteractor ci && ci.xrController != null) ci.xrController.SendHapticImpulse(p.grabAmplitude, p.grabSeconds);
+                if (a.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor ci && ci.xrController != null) ci.xrController.SendHapticImpulse(p.grabAmplitude, p.grabSeconds);
             });
             grab.selectExited.AddListener(_ => Dropped(head));
             bagGrab = grab;
@@ -173,14 +173,14 @@ namespace PantographSim.XR
         static bool IsToolModel(Transform t) { for (; t != null; t = t.parent) if (t.name.StartsWith("Model_")) return true; return false; }
 
         /// <summary>只有左手抓得到（右手的 PanelGrab 也在 PanelHandle 層，右握把是拿工具），而且手不在任何格子前。</summary>
-        class LeftHandOnlyGrab : XRGrabInteractable
+        class LeftHandOnlyGrab : UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
         {
             public Transform hand;
             // 手在格子前（ToolPouchDef.slotRadius，不用教學的 targetRadius，不然教學時袋子抓不起來）＝拿放工具，不抓袋子
-            bool Left(IXRInteractor i) => hand != null && i.transform.IsChildOf(hand) && (isSelected || !SlotUnderHand(hand.position));   // 抓著時不再判（格子跟著袋子走）
+            bool Left(UnityEngine.XR.Interaction.Toolkit.Interactors.IXRInteractor i) => hand != null && i.transform.IsChildOf(hand) && (isSelected || !SlotUnderHand(hand.position));   // 抓著時不再判（格子跟著袋子走）
             static bool SlotUnderHand(Vector3 p) => Sim.State != null && XrPouchHover.Nearest(SimIds.RackSlotNumbers(Sim.State), k => Sim.Registry != null && Sim.Registry.TryGetPosition("env.tool_rack.slot_" + k, out var q) ? q : (Vector3?)null, new[] { p }, ToolPouchDef.Load().slotRadius).slot > 0;
-            public override bool IsHoverableBy(IXRHoverInteractor interactor) => base.IsHoverableBy(interactor) && Left(interactor);
-            public override bool IsSelectableBy(IXRSelectInteractor interactor) => base.IsSelectableBy(interactor) && Left(interactor);
+            public override bool IsHoverableBy(UnityEngine.XR.Interaction.Toolkit.Interactors.IXRHoverInteractor interactor) => base.IsHoverableBy(interactor) && Left(interactor);
+            public override bool IsSelectableBy(UnityEngine.XR.Interaction.Toolkit.Interactors.IXRSelectInteractor interactor) => base.IsSelectableBy(interactor) && Left(interactor);
         }
 
         /// <summary>左手抓著工具袋（XrPouchHover 這時不震動）。</summary>
@@ -214,7 +214,7 @@ namespace PantographSim.XR
         }
 
         List<(int slot, GameObject model)> bagTools;
-        XRGrabInteractable bagGrab;
+        UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable bagGrab;
         Renderer[] bagRenderers = new Renderer[0];
         Vector3 handleOffset, grabOffset;
         Quaternion grabRot = Quaternion.identity;

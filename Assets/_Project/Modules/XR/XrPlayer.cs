@@ -20,7 +20,7 @@ namespace PantographSim.XR
     {
         [SerializeField] XrRig rig;
         [SerializeField] XROrigin origin;
-        [SerializeField] XRRayInteractor rightRay;
+        [SerializeField] UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor rightRay;
         [SerializeField] XRBaseController rightController;
         [SerializeField] XrTeleport teleport;
         [SerializeField] XrCoach coach;
@@ -49,7 +49,7 @@ namespace PantographSim.XR
         public string HoveredId => hoveredId;
         public XRInputMapper Mapper => mapper;
 
-        public void Setup(XrRig r, XROrigin o, XRRayInteractor ray, XRBaseController right, XrTeleport tp, XrCoach c)
+        public void Setup(XrRig r, XROrigin o, UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor ray, XRBaseController right, XrTeleport tp, XrCoach c)
         {
             rig = r; origin = o; rightRay = ray; rightController = right; teleport = tp; coach = c;
         }

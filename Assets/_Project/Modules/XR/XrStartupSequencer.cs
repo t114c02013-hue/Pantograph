@@ -35,7 +35,7 @@ namespace PantographSim.XR
         {
             if (ProbeOverride != null) return ProbeOverride();
             var inputs = new List<XRInputSubsystem>();
-            SubsystemManager.GetInstances(inputs);
+            SubsystemManager.GetSubsystems(inputs);
             bool running = inputs.Exists(x => x.running);
             var head = InputDevices.GetDeviceAtXRNode(XRNode.Head);
             bool tracked = running && head.isValid && head.TryGetFeatureValue(CommonUsages.isTracked, out bool t) && t;

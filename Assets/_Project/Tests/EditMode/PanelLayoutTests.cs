@@ -75,11 +75,11 @@ namespace PantographSim.Tests
                 var all = Object.FindObjectsOfType<MonoBehaviour>(true).Where(m => m.gameObject.scene == scene).ToList();
                 int handle = UnityEngine.XR.Interaction.Toolkit.InteractionLayerMask.GetMask(XrPanels.HandleLayerName);
                 Assert.AreNotEqual(0, handle, "Interaction Layer PanelHandle 要存在");
-                var direct = all.OfType<UnityEngine.XR.Interaction.Toolkit.XRDirectInteractor>().ToList();
+                var direct = all.OfType<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>().ToList();
                 Assert.AreEqual(2, direct.Count, "第 3 點：左右手各一個 XRDirectInteractor");
                 foreach (var d in direct) Assert.AreEqual(handle, d.interactionLayers.value, "只抓把手");
                 CollectionAssert.AreEquivalent(new[] { "Left", "Right" }, direct.Select(d => d.GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.ActionBasedController>(true).name.Substring(0, d.GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.ActionBasedController>(true).name.StartsWith("Left") ? 4 : 5)));
-                foreach (var ray in all.OfType<UnityEngine.XR.Interaction.Toolkit.XRRayInteractor>())
+                foreach (var ray in all.OfType<UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor>())
                     Assert.AreEqual(0, ray.interactionLayers.value & handle, "右手射線抓不到把手");
                 Assert.IsTrue(all.Any(m => m is XrPanels));
             });

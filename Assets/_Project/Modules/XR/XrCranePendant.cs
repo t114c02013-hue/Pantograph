@@ -28,7 +28,7 @@ namespace PantographSim.XR
         readonly Dictionary<string, Collider> buttonColliders = new Dictionary<string, Collider>();
         readonly HashSet<string> wasPressed = new HashSet<string>();
         Vector3 dockedPos; Quaternion dockedRot; Transform dockedParent;
-        XRSimpleInteractable dockInteractable;
+        UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable dockInteractable;
         Renderer speedRenderer; TextMesh speedLabel; AudioSource beep; bool? lastFast;
         MaterialPropertyBlock mpb;
         Renderer[] renderers = new Renderer[0];
@@ -68,7 +68,7 @@ namespace PantographSim.XR
             var zone = new GameObject("PendantDockZone");
             zone.transform.SetParent(dock, false);
             var sc = zone.AddComponent<SphereCollider>(); sc.isTrigger = true; sc.radius = profile != null ? profile.pendantDockRadius : 0.3f;
-            dockInteractable = zone.AddComponent<XRSimpleInteractable>();
+            dockInteractable = zone.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             dockInteractable.interactionLayers = InteractionLayerMask.GetMask(XrPanels.HandleLayerName);
             dockInteractable.selectEntered.AddListener(e =>
             {
@@ -145,7 +145,7 @@ namespace PantographSim.XR
         }
 
         /// <summary>左手的 interactor 有沒有選取掛座以外的東西。</summary>
-        bool LeftHandBusy() => rig.LeftHand.GetComponentsInChildren<XRBaseInteractor>().Any(i => i.hasSelection && !i.IsSelecting(dockInteractable));
+        bool LeftHandBusy() => rig.LeftHand.GetComponentsInChildren<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor>().Any(i => i.hasSelection && !i.IsSelecting(dockInteractable));
 
         HashSet<string> Pressed()
         {

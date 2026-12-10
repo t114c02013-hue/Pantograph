@@ -113,7 +113,7 @@ namespace PantographSim.Editor.XR
             }
 
             // ---- 4. XRI Starter Assets（預設輸入動作）----
-            var xri = PackageInfo.FindForAssembly(typeof(UnityEngine.XR.Interaction.Toolkit.XRBaseInteractable).Assembly);
+            var xri = PackageInfo.FindForAssembly(typeof(UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable).Assembly);
             if (xri != null)
             {
                 var starter = Sample.FindByPackage(xri.name, xri.version).FirstOrDefault(s => s.displayName == "Starter Assets");

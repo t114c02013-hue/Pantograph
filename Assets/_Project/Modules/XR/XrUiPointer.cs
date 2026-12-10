@@ -21,8 +21,8 @@ namespace PantographSim.XR
         public const float AngularDiameter = 0.02f, MinDiameter = 0.008f;
         public static readonly Color UiRayColor = new Color(0.25f, 0.65f, 1f, 1f);
 
-        XRRayInteractor ray;
-        XRInteractorLineVisual line;
+        UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor ray;
+        UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorLineVisual line;
         XRBaseController controller;
         Canvas reticleCanvas;
         RectTransform dot;
@@ -34,10 +34,10 @@ namespace PantographSim.XR
         public float DotDiameter { get; private set; }
         public RectTransform Dot => dot;
 
-        public void Setup(XRRayInteractor r, XRBaseController c)
+        public void Setup(UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor r, XRBaseController c)
         {
             ray = r; controller = c;
-            line = r != null ? r.GetComponent<XRInteractorLineVisual>() : null;
+            line = r != null ? r.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorLineVisual>() : null;
             if (line != null) { validOriginal = line.validColorGradient; invalidOriginal = line.invalidColorGradient; }
             uiGradient = new Gradient();
             uiGradient.SetKeys(new[] { new GradientColorKey(UiRayColor, 0f), new GradientColorKey(UiRayColor, 1f) }, new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });

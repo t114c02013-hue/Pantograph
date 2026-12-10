@@ -619,7 +619,7 @@ namespace PantographSim.Tests
             Sim.Bus.Publish(new ToolPickRequested { targetId = "env.tool_rack.slot_3", value = 3 });
             for (int i = 0; i < 20; i++) yield return null;
             Sim.State.Set("ui.tutorial.tool", "");
-            Assert.AreEqual(0, Object.FindObjectOfType<UnityEngine.XR.Interaction.Toolkit.XRRayInteractor>(true).raycastMask.value & LayerMask.GetMask(SceneLayers.LocomotionBlocker), "線條不停在走動阻擋體");
+            Assert.AreEqual(0, Object.FindObjectOfType<UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor>(true).raycastMask.value & LayerMask.GetMask(SceneLayers.LocomotionBlocker), "線條不停在走動阻擋體");
             Assert.IsTrue(Sim.Registry.TryGetPosition(SimIds.GroundClamp, out var clamp));
             var ground = Object.FindObjectsOfType<XrTeleportPoint>(true).First(p => p.PointId == "tp.platform.ground").transform.position;
             foreach (var hand in new[] { new Vector3(-1.565f, 1.23f, -0.565f), ground + new Vector3(0.3f, 1.23f, -0.2f) })

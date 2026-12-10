@@ -25,7 +25,7 @@ namespace PantographSim.XR
 
         class Entry
         {
-            public string id; public Transform panel, handle, plate; public XRGrabInteractable grab; public Renderer handleRenderer;
+            public string id; public Transform panel, handle, plate; public UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grab; public Renderer handleRenderer;
             public bool grabbed, wasShown; public Vector3 grabOffset; public Quaternion grabRot;
         }
         readonly List<Entry> entries = new List<Entry>();
@@ -128,9 +128,9 @@ namespace PantographSim.XR
                     Paint(g.GetComponent<Renderer>(), new Color(0.35f, 0.18f, 0.02f));
                 }
                 var rb = root.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.useGravity = false;
-                var grab = root.AddComponent<XRGrabInteractable>();
+                var grab = root.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
                 if (!grab.colliders.Contains(vis.GetComponent<Collider>())) grab.colliders.Add(vis.GetComponent<Collider>());   // Awake 已經把子物件的碰撞體收進來，再加一次會重複註冊
-                grab.movementType = XRBaseInteractable.MovementType.Kinematic;
+                grab.movementType = UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.MovementType.Kinematic;
                 grab.throwOnDetach = false;
                 grab.useDynamicAttach = true;
                 grab.interactionLayers = InteractionLayerMask.GetMask(HandleLayerName);

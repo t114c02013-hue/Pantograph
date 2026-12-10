@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using PantographSim.Core;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
+
 
 namespace PantographSim.XR
 {
@@ -10,7 +10,7 @@ namespace PantographSim.XR
     /// 建置腳本加上，只收「最近的 IInteractable 就是自己」的 Collider（避免和子物件重複登記）。
     /// 點擊、抓取不走 XRI 的 select／activate：由 XrPlayer 依按鍵對照表送出既有的 Core 事件（ActionRequested、ToolPickRequested…）。
     /// </summary>
-    public class XRInteractableBridge : XRSimpleInteractable
+    public class XRInteractableBridge : UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
     {
         [SerializeField] string simId;
 

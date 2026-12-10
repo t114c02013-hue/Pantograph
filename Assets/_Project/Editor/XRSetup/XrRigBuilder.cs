@@ -90,12 +90,12 @@ namespace PantographSim.Editor.XR
             var rightT = Controller("Right Controller", "RightHand", offset, starter, mats, out var rightCtrl);
 
             // 右手射線（XRI，介面點擊與指物件）
-            var ray = rightT.gameObject.AddComponent<XRRayInteractor>();
+            var ray = rightT.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor>();
             ray.maxRaycastDistance = 30f;
             ray.enableUIInteraction = true;
             var line = rightT.gameObject.AddComponent<LineRenderer>();
             line.sharedMaterial = lineMat; line.widthMultiplier = 0.004f; line.numCornerVertices = 2;
-            var visual = rightT.gameObject.AddComponent<XRInteractorLineVisual>();
+            var visual = rightT.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorLineVisual>();
             visual.lineWidth = 0.004f;
             ray.hideControllerOnSelect = false;   // T2-a：拿著工具時控制器維持顯示
             // T2-a：工具握持點 Attach_Tool（握把前下方，不擋扳機與按鍵）；左手 Poke_Tip（控制器前端 r 0.8 cm）按工具上的撥桿、± 鈕、ZERO
@@ -115,17 +115,17 @@ namespace PantographSim.Editor.XR
             var panelGrab = new GameObject("PanelGrab");
             panelGrab.transform.SetParent(left, false);
             var pgCol = panelGrab.AddComponent<SphereCollider>(); pgCol.radius = 0.06f; pgCol.isTrigger = true;
-            panelGrab.AddComponent<XRDirectInteractor>().interactionLayers = handleMask;
+            panelGrab.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>().interactionLayers = handleMask;
             var panelGrabR = new GameObject("PanelGrab");
             panelGrabR.transform.SetParent(rightT, false);
             var pgColR = panelGrabR.AddComponent<SphereCollider>(); pgColR.radius = 0.06f; pgColR.isTrigger = true;
-            panelGrabR.AddComponent<XRDirectInteractor>().interactionLayers = handleMask;
+            panelGrabR.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>().interactionLayers = handleMask;
             ray.interactionLayers = ~handleMask;
 
             // 傳送：LocomotionSystem＋TeleportationProvider，左手拋物線
             var loco = rigGo.AddComponent<LocomotionSystem>();
             loco.xrOrigin = origin;
-            var provider = rigGo.AddComponent<TeleportationProvider>();
+            var provider = rigGo.AddComponent<UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationProvider>();
             provider.system = loco;
             var arcGo = new GameObject("TeleportArc");
             arcGo.transform.SetParent(left, false);

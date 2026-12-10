@@ -5,7 +5,7 @@ using PantographSim.Core;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit;
+
 
 namespace PantographSim.XR
 {
@@ -17,7 +17,7 @@ namespace PantographSim.XR
     public class XrTeleport : MonoBehaviour
     {
         [SerializeField] XROrigin origin;
-        [SerializeField] TeleportationProvider provider;
+        [SerializeField] UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationProvider provider;
         [SerializeField] Transform aimOrigin;
         [SerializeField] LineRenderer arc;
         [SerializeField] XrTeleportPoint[] points = new XrTeleportPoint[0];
@@ -38,7 +38,7 @@ namespace PantographSim.XR
         public XrTeleportPoint Target => target;
         public event System.Action<XrTeleportPoint> Teleported;
 
-        public void Setup(XROrigin o, TeleportationProvider p, Transform aim, LineRenderer line, XrTeleportPoint[] pts, string startId = null, XrFader f = null)
+        public void Setup(XROrigin o, UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationProvider p, Transform aim, LineRenderer line, XrTeleportPoint[] pts, string startId = null, XrFader f = null)
         {
             origin = o; provider = p; aimOrigin = aim; arc = line; points = pts; fader = f;
             if (!string.IsNullOrEmpty(startId)) startPointId = startId;
@@ -194,9 +194,9 @@ namespace PantographSim.XR
         {
             if (!immediate && provider != null && provider.system != null)
             {
-                provider.QueueTeleportRequest(new TeleportRequest
+                provider.QueueTeleportRequest(new UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportRequest
                 {
-                    destinationPosition = pos, destinationRotation = rot, matchOrientation = MatchOrientation.TargetUpAndForward
+                    destinationPosition = pos, destinationRotation = rot, matchOrientation = UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.MatchOrientation.TargetUpAndForward
                 });
             }
             else
